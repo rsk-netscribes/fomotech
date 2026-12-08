@@ -1457,7 +1457,7 @@ function viewWelcome(){
   showAuth(`<div class="welcome fade" style="overflow-y:auto">
   <div class="brandmark"><b>Fomo</b><em>Tech</em></div><div class="label by">Powered by Netscribes</div>
   <h1 class="display">What is changing in tech, and what it means for your business.</h1>
-  <p class="lede">A daily brief on the industries you follow, written by our editors, with analysis on every story. Every story names its sources.</p>
+  <p class="lede">A daily brief on the industries you follow, with analysis on every story, written by our editors.</p>
   <div class="cta" style="padding-top:22px">
    <button class="btn btn--apple btn--block" data-a="signin" data-m="Apple">${APPLE} Continue with Apple</button>
    <button class="btn btn--secondary btn--block" data-a="signin" data-m="LinkedIn">${LINKEDIN} Continue with LinkedIn</button>
@@ -1901,10 +1901,9 @@ function storyParts(){
    <p class="summary">${esc(s.s)}</p>
    <div class="why" id="why"><span class="label">${ic('trend','sm')}Why it matters</span><p>${esc(s.w)}</p></div>
    <div class="sec"><div class="label"><span>Prepared analysis</span></div><div class="tools" role="toolbar">${toolList().map(([k,l,i])=>`<button class="tool" data-a="tool" data-k="${k}" aria-pressed="false">${ic(i)}${l}</button>`).join('')}</div></div>
-   <div class="sec"><button class="srchead" data-a="allsources" aria-label="View all ${s.src.length} sources"><span>Sources</span><span class="num">${s.src.length}</span>${ic('chevR')}</button><div class="srcgrid ${s.src.length<3?'one':''}">${s.src.map((r,k)=>`<button class="srccard" data-a="source" data-k="${k}"><b>${esc(r[0])}</b><span class="h">${esc(r[2])}</span><span class="m"><i>${esc(r[1])}</i> · ${r[3]}</span></button>`).join('')}${s.src.length>2?`<button class="srccard srcall" data-a="allsources">View all ${s.src.length}${ic('arrowR')}</button>`:''}</div></div>
    ${relSection(s)}<div class="sec disc" id="disc">${discInner(id)}</div>
    <button class="upnext" data-a="next"><span class="label">${last?'End of '+(kind==='brief'?'today\'s brief':'list'):'Up next · '+word+' '+(S.i+2)+' of '+n}</span><h4>${last?(kind==='brief'?'You have read everything in today\'s brief.':'That is the last story in this list.'):esc(ns.h)}</h4><span class="hint">${ic('chevU')}${last?'Tap to continue':'Swipe up or tap to continue'}</span></button>
-   <p class="footnote">Written by our editors from the named sources.</p>`;
+   <p class="footnote">Written by our editors.</p>`;
   return{top,bot,body:prevHint()+body};
 }
 function relSection(s){const rel=relatedOf(s);if(!rel.length)return '';
@@ -1921,10 +1920,9 @@ function pageParts(s){
    <p class="summary">${esc(s.s)}</p>
    <div class="why" id="why"><span class="label">${ic('trend','sm')}Why it matters</span><p>${esc(s.w)}</p></div>
    <div class="sec"><div class="label"><span>Prepared analysis</span></div><div class="tools" role="toolbar">${toolList().map(([k,l,i])=>`<button class="tool" data-a="tool" data-k="${k}" aria-pressed="false">${ic(i)}${l}</button>`).join('')}</div></div>
-   <div class="sec"><button class="srchead" data-a="allsources" aria-label="View all ${s.src.length} sources"><span>Sources</span><span class="num">${s.src.length}</span>${ic('chevR')}</button><div class="srcgrid ${s.src.length<3?'one':''}">${s.src.map((r,k)=>`<button class="srccard" data-a="source" data-k="${k}"><b>${esc(r[0])}</b><span class="h">${esc(r[2])}</span><span class="m"><i>${esc(r[1])}</i> · ${r[3]}</span></button>`).join('')}${s.src.length>2?`<button class="srccard srcall" data-a="allsources">View all ${s.src.length}${ic('arrowR')}</button>`:''}</div></div>
    ${relSection(s)}
    <div class="sec disc" id="disc">${discInner(id)}</div>
-   <p class="footnote">Written by our editors from the named sources.</p>`;
+   <p class="footnote">Written by our editors.</p>`;
   return{top,bot,body};
 }
 function barsOnScroll(L){const sc=$('.scroll',L);if(!sc)return;let y=0,acc=0,raf=0;
