@@ -1055,6 +1055,70 @@ html.rm *,html.rm *::before,html.rm *::after{animation-duration:.01ms!important;
 .subopt__ck svg{width:14px;height:14px}
 .subopt[aria-pressed=true] .subopt__ck{background:var(--accent);border-color:var(--accent);color:var(--on-accent,#0B0C0F)}
 .sheet__body .tiles{margin:0}
+
+/* Ask about this story */
+.askrow{display:flex;align-items:center;gap:12px;width:100%;margin-top:20px;padding:14px;border:1px solid var(--hairline-strong);border-radius:14px;background:none;color:var(--ink);text-align:left;cursor:pointer;transition:background .2s}
+.askrow:active{background:var(--surface)}
+.askrow .ic{width:22px;height:22px;color:var(--accent);flex:none;display:flex}
+.askrow .ic svg{width:22px;height:22px}
+.askrow__tx{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.askrow__tx b{font:600 15px/20px var(--font-sans)}
+.askrow__tx span{font:400 13px/18px var(--font-sans);color:var(--ink-secondary)}
+.askrow>svg.chev,.askrow .chev{width:16px;height:16px;color:var(--ink-muted);flex:none}
+.qpage{padding:calc(var(--safe-top) + 72px) 20px 110px}
+.qpage .group{margin-top:22px;margin-bottom:0}
+.qctx{display:block;margin-bottom:10px;color:var(--ink-secondary);font-size:12.5px;line-height:17px}
+.qh{font:400 26px/32px var(--font-head);margin:0 0 6px;color:var(--ink)}
+.qpage .sub{margin:0 0 16px;color:var(--ink-secondary)}
+.qex{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.qex__b{border:0;background:var(--surface-elevated);color:var(--ink);border-radius:var(--radius-md);padding:12px 14px;min-height:44px;text-align:left;font:400 14px/20px var(--font-sans);cursor:pointer}
+.qsel{display:flex;flex-direction:column;gap:14px;margin-top:10px}
+.qf{display:flex;flex-direction:column;gap:6px}
+.qf>span{font:500 13px/16px var(--font-sans);color:var(--ink-secondary);padding-left:2px}
+.qdd{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;height:50px;padding:0 14px;border:0;border-radius:var(--radius-md);background:var(--surface-elevated);color:var(--ink);font:400 15px/1 var(--font-sans);text-align:left;cursor:pointer}
+.qdd.is-empty{color:var(--ink-muted)}
+.qdd>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qdd .chev{width:16px;height:16px;color:var(--ink-muted);flex:none;transition:transform .25s cubic-bezier(.32,.72,0,1)}
+.qdd[aria-expanded=true] .chev{transform:rotate(180deg)}
+.mn--dd{max-width:none}
+.mn--dd .mn-row{min-height:46px}
+.fyq{margin-bottom:18px}
+.qnote{margin:22px 2px 0}
+.qleft{display:block;margin:12px 2px 0}
+.qdone{padding-top:36px}
+.qdone__ck{width:48px;height:48px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.qdone__ck svg{width:24px;height:24px}
+.qdone__bt{display:flex;flex-direction:column;gap:6px;margin-top:26px;align-items:stretch}
+.repq{background:var(--surface);border-radius:var(--radius-lg);padding:14px 16px;margin:18px 0 0}
+.repq p{margin:6px 0 0;font:400 15.5px/24px var(--font-read);color:var(--ink)}
+.qlist{border-top:1px solid var(--hairline)}
+.qrow{display:flex;flex-direction:column;gap:6px;width:100%;padding:16px 0;border:0;border-bottom:1px solid var(--hairline);background:none;text-align:left;color:var(--ink);position:relative;cursor:default}
+button.qrow{cursor:pointer;padding-right:26px}
+button.qrow .chev{position:absolute;right:0;top:50%;width:16px;height:16px;margin-top:-8px;color:var(--ink-muted)}
+.qrow__top{display:flex;align-items:center;gap:10px}
+.qrow__q{font:500 15px/21px var(--font-sans);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.qrow__s{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.qstat{font:600 12px/1 var(--font-sans);padding:5px 8px;border-radius:6px;background:var(--surface-elevated);color:var(--ink-secondary)}
+.qstat[data-s="2"]{background:var(--accent);color:var(--on-accent)}
+.qempty{display:flex;flex-direction:column;gap:4px;padding:26px 0;color:var(--ink-secondary);font:400 14px/20px var(--font-sans)}
+.qempty b{color:var(--ink);font-weight:600}
+.rsec{margin-top:26px}
+.rsec .srchead{margin-bottom:8px;cursor:default}
+.rp{margin:0 0 12px;font:400 16px/25px var(--font-read);color:var(--ink)}
+.rp b{font-weight:700}
+.rl{margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:10px;font:400 16px/25px var(--font-read);color:var(--ink)}
+.follow{margin-top:30px;padding-top:20px;border-top:1px solid var(--hairline)}
+.follow__b{margin-top:8px;padding:0 14px;border-radius:var(--radius-md);background:var(--surface-elevated)}
+.follow .note{margin:10px 2px 0}
+
+/* loading after setup: centred wordmark with a turning ring */
+.prep--load{align-items:center;justify-content:center;gap:34px;padding:0 32px}
+.prep--load .brandmark{text-align:center}
+.spin{width:34px;height:34px;display:block;animation:spin .9s linear infinite;will-change:transform}
+.spin circle{fill:none;stroke-width:3;stroke-linecap:round}
+.spin__t{stroke:var(--hairline-strong)}
+.spin__a{stroke:var(--accent);stroke-dasharray:25 76;stroke-dashoffset:0}
+@keyframes spin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -1363,7 +1427,7 @@ const FONTS={serif:['Serif','"Kaisei Tokumin",Georgia,serif'],classic:['Classic'
 const LHS=[['Tight',.93],['Default',1],['Relaxed',1.1]];
 function applyPrefs(){const r=document.documentElement,st=r.style;st.setProperty('--rs',prefs.size);st.setProperty('--rl',prefs.lh);st.setProperty('--font-read',FONTS[prefs.font][1]);r.classList.toggle('rm',prefs.rm)}
 let S;
-function fresh(){const _p=(typeof S!=='undefined'&&S)||{};return{topicNav:_p.topicNav||'tabs',coach:!!_p.coach,method:null,themes:[],subs:{},name:'',company:'',photo:null,dobD:'',dobM:'',dobY:'',industry:null,role:null,linkedin:'',briefTime:'8:00 AM',notif:false,notifAsked:false,pro:false,
+function fresh(){const _p=(typeof S!=='undefined'&&S)||{};return{topicNav:_p.topicNav||'tabs',coach:!!_p.coach,method:null,themes:[],subs:{},name:'',company:'',photo:null,dobD:'',dobM:'',dobY:'',industry:null,role:null,linkedin:'',briefTime:'8:00 AM',notif:false,notifAsked:false,qs:[],lastReady:null,pro:false,
  read:new Set(),saved:[],colls:[{id:1,name:'Board prep',ids:[]},{id:2,name:'Vendor watch',ids:[]}],nextColl:3,
  others:[],ixSel:'all',opFilter:'all',filter:'all',tab:'today',fySeg:'saved',fyColl:'all',ctx:null,i:0,phase:'auth',anim:true}}
 const A={active:false,playing:false,id:null,pos:0,speed:1,auto:true,list:[],timer:null};
@@ -1586,12 +1650,8 @@ function toggleSub(b,k){
   S.subs[b]=nx.length===all.length?[]:nx;
 }
 async function viewPrep(){
-  const names=S.themes.length?S.themes.map(i=>T1[i]):['all industries'];
-  const lines=[`Selecting stories from ${names.length>2?names.slice(0,2).join(', ')+' and more':names.join(' and ')}`,...(S.others.length?[`Following ${S.others.length} industry x technology interest${S.others.length>1?'s':''}`]:[]),'Adding our editors\' analysis to every story',`Scheduling your ${S.briefTime} brief`];
-  showAuth(`<div class="prep fade"><div class="brandmark" style="text-align:left"><b>Fomo</b><em>Tech</em></div><h2 class="display" style="margin-top:28px">Building your first brief.</h2><ul>${lines.map(l=>`<li><span class="ring">${ic('check')}</span>${esc(l)}</li>`).join('')}</ul></div>`);
-  const li=$$('#auth .prep li');
-  for(const l of li){await wait(420);l.classList.add('on')}
-  await wait(500);enterMain();
+  showAuth(`<div class="prep prep--load fade" role="status" aria-label="Building your first brief"><div class="brandmark"><b>Fomo</b><em>Tech</em></div><svg class="spin" viewBox="0 0 40 40" aria-hidden="true"><circle class="spin__t" cx="20" cy="20" r="16"/><circle class="spin__a" cx="20" cy="20" r="16"/></svg></div>`);
+  await wait(2300);enterMain();
 }
 function enterMain(tab){
   S.phase='main';const a=$('#auth');a.hidden=true;a.innerHTML='';S.anim=true;
@@ -1642,7 +1702,7 @@ function todayTop(total,pf,cnt,ixMode){
 function keepReading(pf,cnt){if(S.topicNav!=='menu')return '';return `<div class="keepr"><b>Keep reading</b><span>More stories on your topics</span><div class="chips">${S.others.length?`<button class="chip" data-a="pickview" data-k="ix">Your interests<span class="meta num">${ixIds('all').length}</span></button>`:''}${pf.map(t=>`<button class="chip" data-a="pickview" data-k="${t}">${esc(T1[t])}<span class="meta num">${cnt(t)}</span></button>`).join('')}</div></div>`}
 let menuEl=null;
 function closeMenu(instant){
-  if(!menuEl)return;const m=menuEl;menuEl=null;$$('.viewsw.open').forEach(b=>b.classList.remove('open'));
+  if(!menuEl)return;const m=menuEl;menuEl=null;$$('.viewsw.open').forEach(b=>b.classList.remove('open'));$$('.qdd[aria-expanded=true]').forEach(b=>b.setAttribute('aria-expanded','false'));
   if(instant)m.remove();else{m.classList.add('out');setTimeout(()=>m.remove(),170)}}
 function topicsMenu(){
   if(menuEl&&menuEl.isConnected)return closeMenu();
@@ -1772,7 +1832,7 @@ function renderForYou(){
     body=S.saved.length?chips+`<div class="feed" style="margin-top:16px">${vis.length?vis.map((id,n)=>rowHTML(byId[id],'saved',true,n)).join(''):`<div class="empty"><div class="ring">${ic('folder')}</div><h4>This collection is empty</h4><p>Tap the folder icon on a saved story to add it here.</p></div>`}</div>`
      :`<div class="empty"><div class="ring">${ic('bookmark')}</div><h4>Nothing saved yet</h4><p>Tap the bookmark on any story to keep it here. Group saved stories into collections.</p><button class="btn btn--primary" data-a="tab" data-k="today" style="margin-top:8px">Go to Today</button></div>`;
   }
-  el.innerHTML=FADE+`<div class="scroll"><div class="pad t0"><h1 class="pagehead">For You</h1>${body}</div></div>`;
+  el.innerHTML=FADE+`<div class="scroll"><div class="pad t0"><h1 class="pagehead">For You</h1><div class="group fyq"><div class="rows">${prow('msg','Your questions',S.qs.length?S.qs.length+' asked'+(S.qs.some(x=>x.st===2)?' · '+S.qs.filter(x=>x.st===2).length+' ready':''):'None','qsopen')}</div></div>${body}</div></div>`;
   $('.scroll',el).scrollTop=top;
 }
 
@@ -1923,6 +1983,7 @@ function storyParts(){
    <h1>${esc(s.h)}</h1>
    <div class="byline"><span class="meta">${esc(s.src[0][0])} · ${s.src.length} sources</span><span class="meta">${s.age} · ${s.min} min read</span></div>
    <p class="summary">${esc(s.s)}</p>
+   ${askEntry(s)}
    <div class="why" id="why"><span class="label">${ic('trend','sm')}Why it matters</span><p>${esc(s.w)}</p></div>
    <div class="sec"><div class="label"><span>Prepared analysis</span></div><div class="tools" role="toolbar">${toolList().map(([k,l,i])=>`<button class="tool" data-a="tool" data-k="${k}" aria-pressed="false">${ic(i)}${l}</button>`).join('')}</div></div>
    ${relSection(s)}<div class="sec disc" id="disc">${discInner(id)}</div>
@@ -1942,6 +2003,7 @@ function pageParts(s){
    <h1>${esc(s.h)}</h1>
    <div class="byline"><span class="meta">${esc(s.src[0][0])} · ${s.src.length} sources</span><span class="meta">${s.age} · ${s.min} min read</span></div>
    <p class="summary">${esc(s.s)}</p>
+   ${askEntry(s)}
    <div class="why" id="why"><span class="label">${ic('trend','sm')}Why it matters</span><p>${esc(s.w)}</p></div>
    <div class="sec"><div class="label"><span>Prepared analysis</span></div><div class="tools" role="toolbar">${toolList().map(([k,l,i])=>`<button class="tool" data-a="tool" data-k="${k}" aria-pressed="false">${ic(i)}${l}</button>`).join('')}</div></div>
    ${relSection(s)}
@@ -2171,17 +2233,110 @@ function editSheet(k){
 }
 
 
+
+/* ---------- Ask about this story (first version, mockup only) ---------- */
+const QMAX=5,QSTAT=['Received','Being written','Ready'];
+const REPORT={
+  short:"For most teams this is a planning matter for the next two quarters, not an emergency. The change is real, but the first useful step is to find out where it would touch your own systems and suppliers, before you commit budget or change a process.",
+  means:[["Exposure first.","List the processes, vendors and contracts this development could affect. Most teams find two or three that matter, and several that do not."],["Timing.","Waiting a quarter to watch early adopters costs little for most readers. Acting early makes sense only where a competitor or a regulator is already moving."],["Ownership.","Name one person to track it and report back. Without an owner, topics like this tend to surface late, as a surprise in a budget review."]],
+  watch:["Whether the large vendors in your area announce support or pricing in the next quarter.","Any guidance or rule changes from the regulators and industry bodies you already follow.","First published results from organisations that have tried it, especially on cost and effort."]
+};
+const qLeft=()=>QMAX-S.qs.length;
+const qTrunc=(x,n)=>x.length>n?x.slice(0,n-1).trim()+'…':x;
+function askEntry(s){
+  return `<button class="askrow" data-a="askopen" data-id="${s.id}"><span class="ic">${ic('msg')}</span><span class="askrow__tx"><b>Ask about this story</b><span>How does it affect your work? Our team replies within 2 working days.</span></span>${ic('chevR','chev')}</button>`}
+const DDLIST={role:ROLES,ind:INDUSTRIES};
+const ddBtn=(f,v)=>`<button class="qdd ${v?'':'is-empty'}" data-a="ddopen" data-f="${f}" aria-haspopup="menu" aria-expanded="false"><span>${esc(v||'Not set')}</span>${ic('chevD','chev')}</button>`;
+function ddOpen(btn){
+  if(menuEl&&menuEl.isConnected){const same=btn.getAttribute('aria-expanded')==='true';closeMenu(true);if(same)return}
+  const f=btn.dataset.f,L=$('#stack').lastElementChild,cur=L._v[f];
+  const ov=$('#overlay'),m=document.createElement('div');m.className='mn-ov';
+  m.innerHTML=`<div class="mn-scrim" data-a="closemenu"></div><div class="mn mn--dd glass" role="menu">${['',...DDLIST[f]].map(o=>`<button class="mn-row" role="menuitemradio" aria-checked="${cur===o}" data-a="ddpick" data-f="${f}" data-v="${esc(o)}"><span class="mn-ck">${ic('check')}</span><span>${esc(o||'Not set')}</span></button>`).join('')}</div>`;
+  ov.appendChild(m);menuEl=m;btn.setAttribute('aria-expanded','true');
+  const mn=$('.mn',m),r=m.getBoundingClientRect(),b=btn.getBoundingClientRect(),h=mn.scrollHeight,below=r.bottom-b.bottom-100,above=b.top-r.top-100;
+  mn.style.left=(b.left-r.left)+'px';mn.style.width=b.width+'px';mn.style.marginLeft='0';
+  if(below>=Math.min(h,320)||below>=above){mn.style.top=(b.bottom-r.top+6)+'px';mn.style.maxHeight=Math.max(160,below)+'px'}
+  else{mn.style.bottom=(r.bottom-b.top+6)+'px';mn.style.maxHeight=Math.max(160,above)+'px';mn.style.transformOrigin='50% 100%'}
+}
+function ddPick(f,v){
+  const L=$('#stack').lastElementChild;L._v[f]=v;const b=$(`.qdd[data-f="${f}"]`,L);
+  b.firstElementChild.textContent=v||'Not set';b.classList.toggle('is-empty',!v);b.setAttribute('aria-expanded','false');closeMenu();
+}
+function askExamples(s){const sub=SUBS[s.t1][s.t2[0]];return [`What does this mean for our work on ${sub}?`,`What should a ${T1S[s.t1]} team do first?`,'What should we watch over the next three months?']}
+function qLayer(kind,title,bar){
+  const L=newLayer(kind);
+  L.innerHTML=`<div class="scroll"><div class="qpage" id="${kind}-page"></div></div>${FADE}<div class="s-top glass" style="overflow:hidden"><button class="iconbtn" data-a="back" aria-label="Back" style="color:var(--ink)">${ic('chevL')}</button><div class="where" style="color:var(--ink)">${title}</div><span style="width:44px"></span></div>${bar||''}`;
+  push(L);attachGestures(L);return L;
+}
+function openAsk(id){
+  const s=byId[id];if(!s)return;
+  const L=qLayer('ask','Ask about this story',qLeft()>0?`<div class="s-bot glass"><button class="btn btn--primary" id="ask-send" data-a="asksend" data-id="${id}" style="flex:1;margin-left:6px" disabled>Send question</button></div>`:'');
+  const pg=$('#ask-page',L),left=qLeft();
+  if(left<=0){pg.innerHTML=`<p class="meta qctx">${esc(s.h)}</p><h2 class="qh">You have used your ${QMAX} questions this month</h2><p class="sub">They renew next month. You can still read your earlier questions and replies under For You.</p><div class="group"><button class="btn btn--secondary" data-a="qsgo">See your questions</button></div>`;return}
+  const ex=askExamples(s);
+  pg.innerHTML=`<p class="meta qctx">${esc(s.h)}</p>
+   <h2 class="qh">What would you like to know?</h2><p class="sub">Tell us how this story could affect your work.</p>
+   <textarea class="field area" id="aq" maxlength="600" placeholder="Your question" aria-label="Your question"></textarea>
+   <div class="group"><span class="label">Examples</span><div class="qex">${ex.map((e,i)=>`<button class="qex__b" data-a="askex" data-i="${i}">${esc(e)}</button>`).join('')}</div></div>
+   <div class="group"><span class="label">About you · optional</span><div class="qsel"><div class="qf"><span>Role</span>${ddBtn('role',S.role||'')}</div><div class="qf"><span>Industry</span>${ddBtn('ind',S.industry||'')}</div></div></div>
+   <p class="note qnote">Your question is read by the FomoTech editorial team, who write the reply. Other readers do not see it. Please do not include confidential information.</p>
+   <p class="meta qleft">${left} of ${QMAX} questions left this month</p>`;
+  const ta=$('#aq',L),btn=$('#ask-send',L),upd=()=>{btn.disabled=ta.value.trim().length<10};
+  ta.addEventListener('input',upd);L._ex=ex;L._upd=upd;
+  L._v={role:S.role||'',ind:S.industry||''};
+}
+function askSend(id){
+  const L=$('#stack').lastElementChild,ta=$('#aq',L);if(!ta||qLeft()<=0)return;
+  const q=ta.value.trim();if(q.length<10)return;
+  const rec={id:S.qs.length+1,sid:id,q,role:L._v.role,ind:L._v.ind,st:0,follow:false};
+  S.qs.push(rec);const bar=$('.s-bot',L);bar&&bar.remove();
+  const pg=$('#ask-page',L),left=qLeft();pg.innerHTML=`<div class="qdone fade"><span class="qdone__ck">${ic('check')}</span><h2 class="qh">We have your question</h2><p class="sub">Our team will write a reply and send it to you within 2 working days. We will let you know when it is ready.</p>
+   <div class="repq"><span class="label">Your question</span><p>${esc(q)}</p></div>
+   <p class="meta qleft">${left} of ${QMAX} questions left this month</p>
+   <div class="qdone__bt"><button class="btn btn--primary" data-a="back">Back to the story</button><button class="btn btn--text" data-a="qsgo">See your questions</button></div></div>`;
+  $('.scroll',L).scrollTop=0;if(S.phase==='main'&&S.tab==='foryou')renderForYou();
+}
+const qWhen=q=>q.st===2?'Reply ready':q.st===1?'Our team is writing your reply':'Reply within 2 working days';
+function drawQs(){
+  const pg=$('#qs-page');if(!pg)return;const list=[...S.qs].reverse();
+  pg.innerHTML=`<h1 class="pagehead" style="padding:0">Your questions</h1><p class="note" style="margin:6px 0 18px">${qLeft()} of ${QMAX} questions left this month. Replies arrive within 2 working days.</p>`+
+   (list.length?`<div class="qlist">${list.map(q=>{const s=byId[q.sid],inner=`<span class="qrow__top"><span class="qstat" data-s="${q.st}">${QSTAT[q.st]}</span><span class="meta">${qWhen(q)}</span></span><span class="qrow__q">${esc(q.q)}</span><span class="meta qrow__s">${esc(s?s.h:'')}</span>`;
+     return q.st===2?`<button class="qrow" data-a="qopen" data-id="${q.id}">${inner}${ic('chevR','chev')}</button>`:`<div class="qrow">${inner}</div>`}).join('')}</div>`
+   :`<div class="qempty"><b>No questions yet</b><span>Open any story and choose Ask about this story.</span></div>`);
+}
+function openQuestions(){qLayer('qs','Your questions');drawQs()}
+function openReport(qid){
+  const q=S.qs.find(x=>x.id===qid)||{q:'How does this affect our work?'};
+  const L=qLayer('report','Report');
+  $('#report-page',L).innerHTML=`<span class="meta">Reply from our team · About 1 minute to read</span>
+   <h1 class="qh" style="margin-top:8px">Your report</h1>
+   <div class="repq"><span class="label">Your question</span><p>${esc(q.q)}</p></div>
+   <div class="rsec"><span class="srchead static"><span>Short answer</span></span><p class="rp">${esc(REPORT.short)}</p></div>
+   <div class="rsec"><span class="srchead static"><span>What it means for your work</span></span>${REPORT.means.map(m=>`<p class="rp"><b>${esc(m[0])}</b> ${esc(m[1])}</p>`).join('')}</div>
+   <div class="rsec"><span class="srchead static"><span>What to watch next</span></span><ul class="rl">${REPORT.watch.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>
+   <p class="note" style="margin-top:22px">Written by the FomoTech editorial team.</p>
+   <div class="follow"><span class="label">If you would like to talk further</span><button class="subopt follow__b" data-a="askfollow" data-id="${q.id||0}" aria-pressed="${!!q.follow}"><span>I'd like to talk to your team about this</span><i class="subopt__ck">${ic('check')}</i></button><p class="note follow__n" ${q.follow?'':'hidden'}>Thanks. A member of our team will get in touch about this question.</p><p class="note">Optional. The report above is complete without it.</p></div>`;
+}
+function qPresent(m){
+  if(S.phase!=='main')return toast('Finish the welcome flow first');
+  const q=[...S.qs].reverse().find(x=>x.st<2);
+  if(!q)return toast(S.qs.length?'All questions are Ready':'Ask a question first');
+  q.st=m==='ready'?2:q.st+1;drawQs();if(S.tab==='foryou')renderForYou();
+  if(q.st===2){S.lastReady=q.id;showLock('report')}else toast('Status: '+QSTAT[q.st]);
+}
+
 /* ---------- Lock screen notification mockups ---------- */
 function notifData(){
   const ids=briefIds(),mins=Math.round(ids.reduce((x,i)=>x+byId[i].listen,0)/60);
   const N={
     brief:{title:'Your brief is ready',body:`${ids.length} stories on ${themeNames()}. ${mins} min to listen.`,when:'now',target:'today'},
     top:{title:'Top story today',body:byId[ids[0]].h,when:'now',target:'story'},
+    report:(()=>{const q=S.qs.find(x=>x.id===S.lastReady)||S.qs.find(x=>x.st===2);return{title:'Your report is ready',body:'Our team has replied to your question: “'+qTrunc(q?q.q:'How does this affect our work?',80)+'”',when:'now',target:'report'}})(),
     reminder:{title:"3 stories left in today's brief",body:`About 4 minutes to finish. Your next brief is tomorrow at ${S.briefTime}.`,when:'now',target:'today'}
   };
   return N;
 }
-const NSCEN={brief:{label:'Daily brief',time:()=>S.briefTime,keys:['brief']},top:{label:'Top story',time:()=>S.briefTime,keys:['top']},reminder:{label:'Evening reminder',time:()=>'6:00 PM',keys:['reminder']},stack:{label:'Stacked',time:()=>'6:00 PM',keys:['reminder','top','brief']},expanded:{label:'Expanded',time:()=>S.briefTime,keys:['brief'],x:1}};
+const NSCEN={brief:{label:'Daily brief',time:()=>S.briefTime,keys:['brief']},top:{label:'Top story',time:()=>S.briefTime,keys:['top']},reminder:{label:'Evening reminder',time:()=>'6:00 PM',keys:['reminder']},report:{label:'Report ready',time:()=>S.briefTime,keys:['report']},stack:{label:'Stacked',time:()=>'6:00 PM',keys:['reminder','top','brief']},expanded:{label:'Expanded',time:()=>S.briefTime,keys:['brief'],x:1}};
 const NICON='<span class="nicon">F</span>';
 function showLock(kind){
   const sc=NSCEN[kind],N=notifData(),l=$('#lock');closeSheet(true);
@@ -2199,6 +2354,7 @@ async function lockOpen(t){
   popAll&&$('#stack').children.length&&popAll();
   if(t==='story'){const ids=briefIds();if($('#stack').children.length)await wait(350);openStory(ids[0],'brief',ids)}
   else if(t==='listen'){setTab('today');const ids=briefIds();audioStart(ids[0],ids);openPlayer()}
+  else if(t==='report'){setTab('foryou');await wait(80);openQuestions();await wait(380);const q=S.qs.find(x=>x.id===S.lastReady)||S.qs.find(x=>x.st===2);openReport(q?q.id:0)}
   else setTab('today');
 }
 (function(){
@@ -2231,14 +2387,21 @@ async function jump(name){
     if(['wim','eli5','hype','bias','lens'].includes(name))toolSheet(name);
     if(name==='reader')openReader(0);
     if(name==='share')shareSheet(ids[0]);}
+  if(['ask','qs','report'].includes(name)){
+    if(name==='ask'){await story();openAsk(ids[0])}
+    else{S.qs=[{id:1,sid:ids[1],q:'What does this mean for our plans over the next quarter?',role:'',ind:'',st:2,follow:false}];
+      if(name==='qs')S.qs.push({id:2,sid:ids[0],q:'How does this affect the way our team handles customer fraud?',role:'',ind:'',st:0,follow:false});
+      S.lastReady=1;await wait(80);if(name==='report'){setTab('foryou');openReport(1)}else{setTab('foryou');openQuestions()}}
+  }
   if(name==='audio'){await wait(80);audioStart(ids[0],ids);A.pos=22;openPlayer()}
   if(name==='caught'){await wait(80);openCaught()}
 }
-const JUMPS=[['welcome','Welcome'],['about','About you'],['themes','Choose industries'],['today','Today'],['more','More in an industry'],['others','Others search'],['story','Story'],['wim','Why it matters'],['hype','Hype check'],['bias','Bias checker'],['reader','Source reader'],['audio','Audio player'],['share','Share card'],['caught','All caught up'],['foryou-empty','For You · empty'],['foryou-saved','For You · saved'],['profile','Profile']];
+const JUMPS=[['welcome','Welcome'],['about','About you'],['themes','Choose industries'],['today','Today'],['more','More in an industry'],['others','Others search'],['story','Story'],['wim','Why it matters'],['hype','Hype check'],['bias','Bias checker'],['reader','Source reader'],['audio','Audio player'],['share','Share card'],['caught','All caught up'],['foryou-empty','For You · empty'],['foryou-saved','For You · saved'],['ask','Ask about this story'],['qs','Your questions'],['report','Report'],['profile','Profile']];
 function buildSide(){
   $('#side').innerHTML=`<div><h1><b>Fomo</b><em>Tech</em></h1><p style="margin-top:6px">Interactive prototype of the iOS app. Everything on the phone is tappable. Content is sample text.</p></div>
   <div><h2>Jump to a screen</h2><div class="jump">${JUMPS.map(j=>`<button data-j="${j[0]}">${j[1]}</button>`).join('')}</div></div>
   <div><h2>Notifications</h2><div class="jump">${Object.entries(NSCEN).map(([k,v])=>`<button data-n="${k}">${v.label}</button>`).join('')}</div><p class="note" style="margin-top:8px">Lock screen mockups. Tap a notification to open the app.</p></div>
+  <div><h2>Questions</h2><div class="jump"><button data-q="ready">Received → Ready</button><button data-q="next">Next status</button></div><p class="note" style="margin-top:8px">For presenting. Moves your latest question forward. Ready sends the notification.</p></div>
   <div><h2>Sharing</h2><div class="jump">${SHARE_APPS.map(a=>`<button data-sh="${a[0]}">${a[1]}</button>`).join('')}</div><p class="note" style="margin-top:8px">How a story or team invite looks in each app.</p></div>
   <div><h2>Possible integrations</h2><div class="jump"><button data-demo="pro">Pro tier</button><button data-demo="lens" id="o-lens">Industry lens</button><button data-demo="hype" id="o-hype">Hype check</button><button data-demo="ix" id="o-ix">Custom filters</button></div><p class="note" style="margin-top:8px">Not part of the launch app. Pro tier opens the comparison sheet. Industry lens and Hype check add a tool to every story while switched on. Custom filters adds the industry x technology step to setup, plus Your interests and its Profile row.</p></div>
   <div><h2>Topic view</h2><div class="opt" id="o-tn"><button data-tn="tabs">Industry tabs</button><button data-tn="menu">Logo menu</button></div><p class="note" style="margin-top:8px">Also in Profile, under Topic view.</p></div>
@@ -2247,6 +2410,7 @@ function buildSide(){
   <button class="btn btn--secondary" id="reset" style="min-height:40px;font-size:13px;align-self:flex-start">Restart from the welcome screen</button>`;
   $$('[data-j]').forEach(b=>b.onclick=()=>jump(b.dataset.j));
   $$('[data-n]').forEach(b=>b.onclick=()=>showLock(b.dataset.n));
+  $$('[data-q]').forEach(b=>b.onclick=()=>qPresent(b.dataset.q));
   $$('[data-sh]').forEach(b=>b.onclick=()=>{SHP.orig=null;showSharePreview(b.dataset.sh,'story',1,false)});
   $$('[data-demo]').forEach(b=>b.onclick=()=>{if(S.phase!=='main')return toast('Finish the welcome flow first');const d=b.dataset.demo;if(d==='pro')return proSheet();
     if(d==='ix'){ixOn=!ixOn;if(!ixOn){S.others=[];S.ixSel='all';if(S.filter==='ix')S.filter='all'}syncSide();renderToday();if(S.tab==='profile')renderProfile();return toast(ixOn?'Custom filters added to setup':'Custom filters removed')}
@@ -2290,6 +2454,11 @@ const ACT={
   pickwt:t=>{$$('#overlay .chip').forEach(c=>c.setAttribute('aria-pressed',c===t))},
   save:t=>toggleSave(+t.dataset.id),
   back:()=>pop(),next:()=>nextStory(),
+  ddopen:t=>ddOpen(t),ddpick:t=>ddPick(t.dataset.f,t.dataset.v),
+  askopen:t=>openAsk(+t.dataset.id),asksend:t=>askSend(+t.dataset.id),qsopen:()=>openQuestions(),qopen:t=>openReport(+t.dataset.id),
+  askex:t=>{const L=$('#stack').lastElementChild,ta=$('#aq',L);ta.value=L._ex[+t.dataset.i];L._upd();ta.focus()},
+  qsgo:async()=>{popAll();await wait(380);setTab('foryou');await wait(60);openQuestions()},
+  askfollow:t=>{const q=S.qs.find(x=>x.id===+t.dataset.id);const on=t.getAttribute('aria-pressed')!=='true';if(q)q.follow=on;t.setAttribute('aria-pressed',on);const n=$('.follow__n',t.parentNode);n.hidden=!on},
   tool:t=>toolSheet(t.dataset.k),
   source:t=>{const k=+t.dataset.k;closeSheet(true);openReader(k)},
   allsources:()=>sourcesSheet(),
