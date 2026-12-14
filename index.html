@@ -1042,6 +1042,19 @@ html.rm *,html.rm *::before,html.rm *::after{animation-duration:.01ms!important;
 .apage .group{margin-top:22px}
 .apage .seg{width:100%}
 .apage .seg button{flex:1;min-width:0;padding:0 6px;white-space:nowrap}
+
+/* Working list (14 Dec): sub-theme options inside each basket */
+.tile__sub ul li{padding:0;border-top:1px solid var(--hairline)}
+.tile__sub ul li::before{display:none}
+.tilebox[data-open=true] .tile__sub li:first-child{padding-top:0}
+.tilebox[data-open=true] .tile__sub ul{padding:0 18px 6px}
+.tile__n{display:block;margin-top:3px;font:500 12.5px/16px var(--font-sans);color:var(--accent);white-space:normal}
+.tile__n:empty{display:none}
+.subopt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:8px 0;background:none;border:0;color:var(--ink);font:400 15px/20px var(--font-sans);text-align:left;cursor:pointer}
+.subopt__ck{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--hairline-strong);display:flex;align-items:center;justify-content:center;flex:none;color:transparent;transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease)}
+.subopt__ck svg{width:14px;height:14px}
+.subopt[aria-pressed=true] .subopt__ck{background:var(--accent);border-color:var(--accent);color:var(--on-accent,#0B0C0F)}
+.sheet__body .tiles{margin:0}
 </style>
 </head>
 <body>
@@ -1071,9 +1084,10 @@ html.rm *,html.rm *::before,html.rm *::after{animation-duration:.01ms!important;
 </div>
 <script>
 /* Sample content. All outlets, quotes and figures are invented placeholders for the prototype. */
-/* Industry-basket model (Dec 2026): T1 = industry baskets (the same industries as About you, minus Other); T2 = tech sub-themes (the former seven tech themes). */
-const T1=["Banking & finance","Healthcare","Manufacturing","Energy & utilities","Public sector","Retail & consumer","Technology & software"];
-const T2=["AI","Cybersecurity & Trust","Software & AI Engineering","Data & Analytics","Compute, Chips & Connectivity","Energy & Sustainability","Robotics, Mobility & Physical AI"];
+/* Working list (14 Dec 2026): 15 baskets from the Baskets tab of the Sector Long List. T1 = basket names, SUBS[b] = sub-themes of basket b (first four = "shown", rest = "held back" in the sheet; all are selectable here). */
+const BK=[{"n": "Banking, Insurance & Markets","s": "Banking & Insurance","d": "How tech is changing banking, insurance and markets, from payments and fraud to core systems and tokenisation.","subs": ["Payments & Digital Money","Fraud & Cyber","Core Systems & Cloud Modernisation","InsurTech: Underwriting & Claims","AI in Banking & Insurance","Digital Assets & Tokenisation","Trading & Execution Tech","WealthTech & Advice","Cyber Insurance & Risk Data","Embedded & Digital Insurance Distribution","Regulatory & Risk Tech"]},{"n": "Health & Life Sciences","s": "Health","d": "New tech in hospitals, medical devices and drug research.","subs": ["Hospital AI & Health IT","MedTech & Surgical Robotics","Diagnostics & Wearables","Health Data & Cyber","Drug Discovery & Biotech"]},{"n": "Auto & Mobility","s": "Auto","d": "The tech reshaping vehicles: batteries, charging, software and self-driving.","subs": ["EVs & Batteries","Charging & Grid","Vehicle Software & Connected Cars","Autonomous Driving","Chips & Supply for Cars"]},{"n": "Manufacturing & Materials","s": "Manufacturing","d": "How factories and materials makers use AI, robots and digital tools, and how they keep them secure.","subs": ["Factory AI & Agents","Robotics & Automation","Digital Twins & Simulation","Industrial Cyber & Connected Plants","Advanced Manufacturing & Materials","AI for Materials Discovery","Process Automation & Green Chemistry","Industrial IoT & Standards"]},{"n": "Telecom","s": "Telecom","d": "What is next for networks: 5G, 6G, satellite links and AI.","subs": ["5G & 6G","Satellite & Direct-to-Phone","Private Networks & Telco Cloud","Network Security","AI in Networks"]},{"n": "Media, Entertainment & Marketing","s": "Media","d": "How tech is changing the way content and ads are made, found and trusted.","subs": ["Streaming & Creators","AdTech & MarTech","Gaming Tech","AI Content & Authenticity","AI Search & Discovery"]},{"n": "Consumer, Retail & Travel","s": "Consumer & Retail","d": "The tech changing how people shop, eat and travel, and how brands and retailers sell.","subs": ["Store Tech & Payments","Retail Media & Personalisation","AI Shopping & Booking","Travel & Hotel Tech","Warehouse & Delivery","Food Tech","Smart Devices & Packaging","AI in Products & Marketing","Travel Data & Cyber"]},{"n": "Energy & Utilities","s": "Energy","d": "The tech powering the grid: storage, nuclear, renewables and AI's demand for power.","subs": ["Grid Tech","Storage","Nuclear & Renewables","Power for Data Centres","Oil & Gas Tech"]},{"n": "Chips & Data Centres","s": "Chips & Data Centres","d": "The race to design and make chips, and to build and power the data centres that use them.","subs": ["Chip Factories & Packaging","AI Chips & Compute","Data Centre Capacity, Power & Cooling","Export Controls & Supply","Memory & Components","Cloud & Sovereignty"]},{"n": "Aerospace, Defence & Space","s": "Aerospace & Defence","d": "New tech in defence, aviation and space, from drones to satellites.","subs": ["Defence AI","Drones & Counter-drones","Satellites & Launch","Next-gen Aircraft","Military Cyber"]},{"n": "Supply Chain & Shipping","s": "Supply Chain","d": "How goods move: warehouse robots, freight software, ports and ships.","subs": ["Warehouse Automation","Freight & Fleet Tracking","Ports, Rail & Air Cargo Tech","Smart Ships & Green Fuels","Cleaner Road & Rail Transport"]},{"n": "Real Estate, Construction & Infrastructure","s": "Real Estate","d": "Tech changing how places are designed, built and run.","subs": ["Construction Robots & Tech","PropTech","Design & Digital Models","Smart Buildings"]},{"n": "Resources & Agriculture","s": "Resources & Agri","d": "Tech used to find, mine and grow what other industries need.","subs": ["Autonomous Mines & AI Exploration","Critical Minerals Tech","Precision Farming","Farm Robots & Crop Science","Recycling & Electrification","Food-chain AI"]},{"n": "Public & Professional Services","s": "Public & Professional","d": "How governments, schools and universities, and advisory firms use and buy technology.","subs": ["AI in Public Services","Digital ID & Government Platforms","AI in Learning & Skills","Legal, Accounting & Consulting Tech","Government & Campus Cyber","Smart Cities","Tech Buying"]},{"n": "Tech Essentials","s": "Tech Essentials","d": "The biggest tech stories whichever industry you work in, from AI models to cybersecurity and quantum.","subs": ["AI & Models","Agents & Automation","Cybersecurity & Trust","Data & Software","Cloud, Chips & Quantum","Connectivity & Space","Robotics & Physical AI","Energy & Climate Tech"]}];
+const T1=BK.map(b=>b.n),T1S=BK.map(b=>b.s),T1_DESC=BK.map(b=>b.d),SUBS=BK.map(b=>b.subs),ALLB=BK.map((_,i)=>i);
+
 const LENS=["Banking & finance","Healthcare","Manufacturing"];
 const INDUSTRIES=["Banking & finance","Healthcare","Manufacturing","Energy & utilities","Public sector","Retail & consumer","Technology & software","Other"];
 const ROLES=["CEO or founder","CTO or CIO","Product leader","Engineering leader","Security leader","Data leader","Strategy or operations","Other"];
@@ -1081,7 +1095,7 @@ const TIMES=["6:30 AM","7:00 AM","7:30 AM","8:00 AM","8:30 AM","9:00 AM","12:30 
 const SHARE_URL="fomotech.app/s/";
 
 const STORIES=[
-{id:1,t1:0,t2:[0],isNew:1,age:"14 min ago",min:2,listen:84,
+{id:1,t1:0,t2:[4],isNew:1,age:"14 min ago",min:2,listen:84,
  h:"LHV Bank goes live with agentic AI on customer email",
  s:"LHV Bank has deployed AI agents from Gradient Labs across its customer email operations. The agents answer balance questions and make routine account changes inside the bank's audited systems. Complex cases go to human compliance staff with a drafted summary. The rollout followed a trial that began in March.",
  w:"It is an early case of a regulated European bank letting AI agents act on customer accounts, not only draft replies. How supervisors respond will shape what other banks attempt next.",
@@ -1092,7 +1106,7 @@ const STORIES=[
  bias:[6,3,1,"Coverage stresses faster replies and a clear audit trail.","One outlet questions how errors would be caught at scale."],
  lens:[["Ask vendors how every agent action is logged and can be reversed.","Brief the risk committee before piloting write access to accounts."],["Patient correspondence is the nearest match. Scope any pilot to scheduling first.","Check how consent and record access would work for an agent."],["Supplier and dealer email is the likeliest first use.","Keep human sign-off on anything that changes an order."]]},
 
-{id:2,t1:3,t2:[5],isNew:1,age:"42 min ago",min:3,listen:92,
+{id:2,t1:7,t2:[3],isNew:1,age:"42 min ago",min:3,listen:92,
  h:"Data-centre power demand reshapes grid planning in three US regions",
  s:"Grid operators in three US regions have fast-tracked interconnection queues as large data-centre campuses request multi-gigawatt connections. Utilities are revising five-year capital plans upward and regulators are weighing who pays for new transmission. Several operators now ask large users to bring their own generation.",
  w:"Power, not chips, is becoming the limit on where AI capacity gets built. Planning rules written now will decide which regions host the next wave of data centres, and who carries the cost.",
@@ -1114,7 +1128,7 @@ const STORIES=[
  bias:[3,5,2,"Coverage focuses on a clear and growing threat.","Two pieces say the risk is overstated by vendors selling fixes."],
  lens:[["Require call-back verification for payment changes, whatever the sender looks like.","Test staff with realistic internal-style messages."],["Clinical and billing staff are common targets. Add a second check on payer and vendor changes.","Review mailbox rules for forwarding."],["Supplier bank-detail changes are a known fraud route.","Lock approval of new vendor details to two people."]]},
 
-{id:4,t1:4,t2:[0],age:"2 hr ago",min:3,listen:78,
+{id:4,t1:14,t2:[0],age:"2 hr ago",min:3,listen:78,
  h:"Draft AI rules put new disclosure duties on providers",
  s:"A draft regulation would require providers of large AI models to disclose training data categories, test results and known limits to regulators. Companies deploying the models would need to tell users when they interact with AI. Industry groups welcome clearer rules but ask for longer lead times.",
  w:"Disclosure duties move compliance work from model builders to the firms that deploy them. Buyers will start asking vendors for documents they may not yet produce.",
@@ -1125,7 +1139,7 @@ const STORIES=[
  bias:[3,4,1,"Coverage describes clearer rules as a benefit for buyers.","One outlet argues the duties favour large providers."],
  lens:[["Add disclosure documents to vendor due-diligence checklists now.","Map which models in use would count as large."],["Ask suppliers of clinical AI tools for documented limits and test results.","Check where users are told they are speaking to AI."],["Embedded AI in equipment may be covered. Ask suppliers early.","Plan for labelling where AI interacts with workers or customers."]]},
 
-{id:5,t1:6,t2:[4],age:"3 hr ago",min:3,listen:88,
+{id:5,t1:8,t2:[0],age:"3 hr ago",min:3,listen:88,
  h:"Advanced packaging, not wafers, becomes the constraint on AI accelerators",
  s:"Chip designers say capacity for advanced packaging now limits how many AI accelerators ship, even where wafer supply is available. Plants are expanding in several regions, and governments are tying support to local assembly. Buyers are reserving packaging slots years ahead.",
  w:"The bottleneck has moved to a stage few buyers track. Regional packaging capacity will shape delivery times, pricing power and where supply-chain risk concentrates.",
@@ -1136,7 +1150,7 @@ const STORIES=[
  bias:[5,3,0,"Coverage agrees the constraint is real and near-term.","No coverage argues against it. Some doubt how long it lasts."],
  lens:[["Capacity reservations are becoming a financing topic for chip buyers.","Watch for packaging-linked covenants in supply contracts."],["Imaging and diagnostic vendors may see slower AI hardware refresh cycles.","Ask for delivery commitments before committing to new systems."],["Equipment makers that embed accelerators face longer lead times.","Review inventory buffers for AI-enabled products."]]},
 
-{id:6,t1:6,t2:[2],age:"4 hr ago",min:3,listen:80,
+{id:6,t1:14,t2:[3],age:"4 hr ago",min:3,listen:80,
  h:"Code review becomes the bottleneck as teams adopt AI coding assistants",
  s:"Engineering leaders report that code written with AI assistants is arriving faster than teams can review it. Some are limiting change size, adding automated checks and giving senior engineers dedicated review time. Hiring plans are shifting toward reviewers and platform engineers.",
  w:"Faster writing does not mean faster shipping. Teams that do not redesign review and testing will see quality risk rise before output does.",
@@ -1147,7 +1161,7 @@ const STORIES=[
  bias:[3,5,2,"Coverage treats review capacity as the next constraint.","Two pieces say the problem is temporary and tooling will catch up."],
  lens:[["Ask engineering heads how review load is measured, not only output.","Tie AI tool rollout to testing and audit controls."],["Regulated software needs traceable review. Keep human sign-off on safety code.","Document where AI assisted in medical software."],["Firmware and control code need stricter review than web code.","Set tighter change limits for safety-related systems."]]},
 
-{id:7,t1:5,t2:[3],age:"5 hr ago",min:2,listen:66,
+{id:7,t1:14,t2:[3],age:"5 hr ago",min:2,listen:66,
  h:"Companies consolidate data platforms as governance rules tighten",
  s:"Large firms are cutting the number of data platforms they run, citing audit demands and the cost of tracking where sensitive data sits. Vendors are bundling catalogue, lineage and access controls. Analysts expect fewer, larger platform decisions over the next two years.",
  w:"AI projects depend on data that can be traced and permissioned. Governance is turning from a back-office task into a condition for what teams are allowed to build.",
@@ -1158,7 +1172,7 @@ const STORIES=[
  bias:[4,4,0,"Coverage presents consolidation as sensible and overdue.","No coverage opposes it. Some warn about vendor lock-in."],
  lens:[["Expect questions on lineage for any model used in credit or risk.","Weigh lock-in risk before choosing a single platform."],["Patient data rules favour fewer, well-controlled stores.","Check how research and care data stay separate."],["Plant and supplier data often sit in many systems. Start with a catalogue.","Prioritise quality data feeding any AI pilots."]]},
 
-{id:8,t1:2,t2:[6],age:"6 hr ago",min:3,listen:82,
+{id:8,t1:10,t2:[0],age:"6 hr ago",min:3,listen:82,
  h:"Warehouse operators trial humanoid robots, starting with single tasks",
  s:"Logistics firms are running pilots of humanoid robots in warehouses, limited to tasks like moving totes between conveyors. Operators say the main test is reliability across a full shift, not capability. Safety rules for robots working near people are still being written.",
  w:"Pilots show where humanoids might fit first: narrow, repeatable tasks. Whether they beat existing automation on cost and uptime will decide how quickly adoption spreads.",
@@ -1180,7 +1194,7 @@ const STORIES=[
  bias:[5,3,1,"Coverage highlights reduced administrative load.","One piece raises consent and recording storage concerns."],
  lens:[["Ask whether any AI note touches billing codes, and how audits work.","Track clinician-time claims against measured results."],["Define consent wording and recording retention before scaling.","Keep clinician approval mandatory on every note."],["Occupational health teams may see similar tools. Check record rules.","Pause if recordings leave your own systems."]]},
 
-{id:10,t1:0,t2:[1],age:"9 hr ago",min:2,listen:68,
+{id:10,t1:0,t2:[0],age:"9 hr ago",min:2,listen:68,
  h:"Post-quantum encryption moves from standard to deployment in payment routing",
  s:"Payment networks and large banks have begun deploying encryption designed to resist future quantum computers, alongside existing methods. Operators say the work is mostly inventory and testing of systems that use older cryptography. Regulators have signalled that timelines will follow.",
  w:"The hard part is finding where old cryptography lives, not choosing the new standard. Firms that start the inventory now will have more options when deadlines arrive.",
@@ -1192,31 +1206,31 @@ const STORIES=[
  lens:[["Start a cryptography inventory now, including third-party and legacy systems.","Ask payment partners for their migration timelines."],["Long-lived medical records need protection for decades.","Check devices that cannot be updated easily."],["Long-life equipment with embedded security may need replacement plans.","Ask suppliers about upgrade paths."]]},
 
 /* Archive stories used in Picks. Shorter sources, tools generated generically. */
-{id:11,t1:6,t2:[0],age:"Yesterday",min:3,listen:76,
+{id:11,t1:13,t2:[2],age:"Yesterday",min:3,listen:76,
  h:"Hiring data shows demand shifting from prompt writing to AI oversight roles",
  s:"Job-posting data from several markets suggests employers are asking for people who can review, test and govern AI output rather than write prompts. Titles are converging around evaluation, risk and workflow design.",
  w:"The skills in demand are moving toward judgement and process. Training budgets and career paths may need to follow.",
  e:"Companies used to want people who were good at asking AI questions. Now they want people who can check its answers.",
  src:[["Northgate Journal","Analysis","Oversight roles outgrow prompt roles","Yesterday"],["Kestrel Data","First report","Postings point to evaluation skills","Yesterday"],["The Ledger Review","Confirmation","Employers rewrite AI job titles","Yesterday"]]},
-{id:12,t1:5,t2:[4],age:"Yesterday",min:2,listen:64,
+{id:12,t1:8,t2:[1],age:"Yesterday",min:2,listen:64,
  h:"Edge inference chips target retail and factory sites",
  s:"Chipmakers are releasing lower-power processors built to run AI models on site, aimed at cameras, checkout systems and production lines. Buyers cite latency and data-privacy reasons for keeping inference local.",
  w:"Running AI on site changes cost and privacy trade-offs, and may reduce reliance on distant data centres for routine tasks.",
  e:"Instead of sending everything to a faraway computer, small chips inside the shop or factory do the thinking on the spot.",
  src:[["Circuit Daily","First report","Edge chips aim at stores and factories","Yesterday"],["Kestrel Hardware","Analysis","Local inference changes the cost picture","Yesterday"],["Harbour Business","Confirmation","Retailers test on-site models","Yesterday"]]},
-{id:13,t1:3,t2:[5],age:"2 days ago",min:3,listen:72,
+{id:13,t1:7,t2:[1],age:"2 days ago",min:3,listen:72,
  h:"Utilities test grid-scale storage paired with data centres",
  s:"Several utilities are piloting large batteries beside data-centre campuses to smooth demand and reduce the need for new transmission. Results so far are limited to short trials, and regulators are reviewing how costs are shared.",
  w:"Pairing storage with large loads could ease grid strain, but depends on rules for who owns and benefits from the assets.",
  e:"Big batteries next to data centres store power when it is cheap and release it when the grid is busy.",
  src:[["Kestrel Energy","First report","Utilities pair batteries with data centres","2 days ago"],["Atlas Policy Brief","Industry context","Cost-sharing rules under review","2 days ago"],["Meridian Tech Wire","Confirmation","Short trials show promise","2 days ago"]]},
-{id:14,t1:4,t2:[3],age:"2 days ago",min:3,listen:70,
+{id:14,t1:8,t2:[5],age:"2 days ago",min:3,listen:70,
  h:"Data residency rules reshape cloud region planning in Asia",
  s:"New data-residency requirements in several Asian markets are pushing firms to place data and AI workloads inside national borders. Cloud providers are announcing local regions, and buyers are revisiting architecture to keep sensitive data in-country.",
  w:"Where data is stored is becoming a design constraint for AI products, not only a legal check.",
  e:"Some countries want their citizens' data kept inside their borders, so companies must build local storage.",
  src:[["Atlas Policy Brief","First report","Residency rules tighten across Asia","2 days ago"],["The Ledger Review","Analysis","Architecture follows the border","2 days ago"],["Circuit Daily","Confirmation","Providers announce local regions","2 days ago"]]},
-{id:15,t1:1,t2:[6],age:"3 days ago",min:2,listen:66,
+{id:15,t1:1,t2:[1],age:"3 days ago",min:2,listen:66,
  h:"Rehabilitation robots move from pilots to hospital procurement lists",
  s:"Hospitals are adding rehabilitation robots to equipment plans after pilot results showed more consistent therapy sessions. Reimbursement rules remain uneven, which affects how quickly smaller providers can adopt them.",
  w:"Reimbursement, not technology, is the main gate to wider use. Evidence from pilots now feeds payer decisions.",
@@ -1228,26 +1242,24 @@ const STORIES=[
 /* More stories per theme (readable beyond the daily brief). Lorem-level placeholders. */
 const OUT=["Harbour Business","Meridian Tech Wire","The Ledger Review","Circuit Daily","Northgate Journal","Signal & Standard","Atlas Policy Brief","Kestrel Security"];
 const E_BY_T1=["Software helpers are being given real jobs, and companies are working out how to check their work.","Attackers are finding easier ways in, so companies are tightening who can get through the door.","The way people build software is changing, and teams are adjusting how they work together.","Companies are getting better at using their information, and stricter about who can see it.","The machines that run AI need more parts, and some of those parts are running short.","Powering computers takes a lot of electricity, and planners are adjusting to it.","Machines that move and act in the real world are leaving the lab and starting real jobs."];
-const MORE_SRC=[[16,6,[0],"Enterprises shift from AI pilots to a small set of production use cases","Large firms are narrowing AI work to a handful of use cases that show measurable results, and retiring pilots that did not. Leaders say fewer, better-governed projects are easier to fund and defend.","Narrow focus is replacing broad experimentation, which changes how AI budgets are justified."],[17,4,[0],"Model evaluation becomes a procurement requirement for large buyers","Large buyers are asking vendors for evaluation results on their own data before signing. Procurement teams are hiring specialists to read the reports and set pass marks.","Evaluation evidence is becoming a condition of sale, not a marketing extra."],[18,0,[1],"Identity systems become the main target as attackers avoid malware","Incident reports show attackers increasingly log in with stolen credentials instead of deploying malware. Security teams are shifting spend to identity monitoring and tighter session controls.","Defences built around malware miss attackers who simply sign in."],[19,0,[1],"Boards ask for plain-language reporting on cyber risk","Directors are asking security chiefs for short, non-technical risk reports tied to business impact. Some firms now run annual exercises where the board practises a response.","Boards want decisions they can make, not technical detail, and that reshapes security reporting."],[20,2,[1],"Software supply-chain checks move from guidance to contract terms","Buyers are writing software supply-chain requirements into contracts, including lists of components and patch timelines. Smaller suppliers say the paperwork is the hard part.","What was advice is becoming a contractual duty, and suppliers will feel it first."],[21,6,[2],"Platform teams consolidate internal tools to cut developer friction","Engineering groups are replacing overlapping internal tools with a single developer platform. Early adopters report faster onboarding and fewer support requests.","Fewer, better tools can matter more to delivery speed than any single new one."],[22,6,[2],"Junior developer roles change as AI handles routine tasks","Hiring managers say entry-level roles now focus on review, testing and understanding systems rather than writing routine code. Training programmes are being rewritten to match.","The first rung of the career ladder is changing shape, with effects on how teams grow talent."],[23,6,[2],"Open-source maintainers weigh licence changes for AI training","Several maintainers are discussing licence terms that address AI model training. Companies that depend on the projects are watching for legal clarity.","Licence choices now affect how AI companies and software buyers can use shared code."],[24,2,[3],"Real-time analytics moves closer to where data is created","Firms are processing more data at the edge so they can act on it within seconds. Vendors are adding lightweight analytics to devices and gateways.","Speed of decision is becoming a data-architecture question, not only a dashboard one."],[25,5,[3],"Analyst teams adopt natural-language querying with guardrails","Analyst teams are trialling tools that let colleagues ask questions of company data in plain language. Guardrails limit which tables and figures can be reached.","More people can ask data questions, so definitions and access rules matter more."],[26,6,[4],"Memory supply tightens as accelerators demand more bandwidth","High-bandwidth memory is in short supply as accelerator designs call for more of it per chip. Suppliers are expanding lines but say demand is ahead of capacity.","Memory is joining packaging as a limit on how fast AI hardware can ship."],[27,6,[4],"Networking becomes the next constraint inside AI clusters","Cluster builders report that moving data between chips now limits performance as much as the chips themselves. Network vendors are releasing faster links and new designs.","The speed of the connections is becoming as important as the speed of the chips."],[28,3,[5],"Heat reuse from data centres gains ground in northern cities","Several northern cities are connecting data-centre waste heat to district heating. Planners say the model works best when agreed early in the design.","Waste heat is turning from a cost into a resource, if planned before construction."],[29,3,[5],"Nuclear developers court technology buyers for long-term power","Developers of new nuclear plants are talking to technology companies about long-term power agreements. Timelines and approvals remain the main uncertainty.","Long-dated power deals may decide which clean-energy projects get built."],[30,5,[6],"Autonomous trucking pilots focus on fixed, repeatable routes","Pilot programmes are limited to highway routes where conditions are predictable. Operators say route choice matters more than vehicle capability at this stage.","Narrow routes make early deployments practical and set the template for expansion."],[31,1,[6],"Surgical robotics vendors add AI guidance with clinician control","Vendors are adding AI guidance to surgical systems, with the surgeon retaining control at every step. Hospitals ask for clear records of what the AI suggested.","Assistive AI in surgery depends on trust, records and clinician authority."]
+const MORE_SRC=[[16,14,[0],"Enterprises shift from AI pilots to a small set of production use cases","Large firms are narrowing AI work to a handful of use cases that show measurable results, and retiring pilots that did not. Leaders say fewer, better-governed projects are easier to fund and defend.","Narrow focus is replacing broad experimentation, which changes how AI budgets are justified."],[17,13,[6],"Model evaluation becomes a procurement requirement for large buyers","Large buyers are asking vendors for evaluation results on their own data before signing. Procurement teams are hiring specialists to read the reports and set pass marks.","Evaluation evidence is becoming a condition of sale, not a marketing extra."],[18,14,[2],"Identity systems become the main target as attackers avoid malware","Incident reports show attackers increasingly log in with stolen credentials instead of deploying malware. Security teams are shifting spend to identity monitoring and tighter session controls.","Defences built around malware miss attackers who simply sign in."],[19,0,[1],"Boards ask for plain-language reporting on cyber risk","Directors are asking security chiefs for short, non-technical risk reports tied to business impact. Some firms now run annual exercises where the board practises a response.","Boards want decisions they can make, not technical detail, and that reshapes security reporting."],[20,14,[2],"Software supply-chain checks move from guidance to contract terms","Buyers are writing software supply-chain requirements into contracts, including lists of components and patch timelines. Smaller suppliers say the paperwork is the hard part.","What was advice is becoming a contractual duty, and suppliers will feel it first."],[21,14,[3],"Platform teams consolidate internal tools to cut developer friction","Engineering groups are replacing overlapping internal tools with a single developer platform. Early adopters report faster onboarding and fewer support requests.","Fewer, better tools can matter more to delivery speed than any single new one."],[22,13,[2],"Junior developer roles change as AI handles routine tasks","Hiring managers say entry-level roles now focus on review, testing and understanding systems rather than writing routine code. Training programmes are being rewritten to match.","The first rung of the career ladder is changing shape, with effects on how teams grow talent."],[23,14,[3],"Open-source maintainers weigh licence changes for AI training","Several maintainers are discussing licence terms that address AI model training. Companies that depend on the projects are watching for legal clarity.","Licence choices now affect how AI companies and software buyers can use shared code."],[24,3,[7],"Real-time analytics moves closer to where data is created","Firms are processing more data at the edge so they can act on it within seconds. Vendors are adding lightweight analytics to devices and gateways.","Speed of decision is becoming a data-architecture question, not only a dashboard one."],[25,14,[3],"Analyst teams adopt natural-language querying with guardrails","Analyst teams are trialling tools that let colleagues ask questions of company data in plain language. Guardrails limit which tables and figures can be reached.","More people can ask data questions, so definitions and access rules matter more."],[26,8,[4],"Memory supply tightens as accelerators demand more bandwidth","High-bandwidth memory is in short supply as accelerator designs call for more of it per chip. Suppliers are expanding lines but say demand is ahead of capacity.","Memory is joining packaging as a limit on how fast AI hardware can ship."],[27,8,[2],"Networking becomes the next constraint inside AI clusters","Cluster builders report that moving data between chips now limits performance as much as the chips themselves. Network vendors are releasing faster links and new designs.","The speed of the connections is becoming as important as the speed of the chips."],[28,7,[3],"Heat reuse from data centres gains ground in northern cities","Several northern cities are connecting data-centre waste heat to district heating. Planners say the model works best when agreed early in the design.","Waste heat is turning from a cost into a resource, if planned before construction."],[29,7,[2],"Nuclear developers court technology buyers for long-term power","Developers of new nuclear plants are talking to technology companies about long-term power agreements. Timelines and approvals remain the main uncertainty.","Long-dated power deals may decide which clean-energy projects get built."],[30,10,[1],"Autonomous trucking pilots focus on fixed, repeatable routes","Pilot programmes are limited to highway routes where conditions are predictable. Operators say route choice matters more than vehicle capability at this stage.","Narrow routes make early deployments practical and set the template for expansion."],[31,1,[1],"Surgical robotics vendors add AI guidance with clinician control","Vendors are adding AI guidance to surgical systems, with the surgeon retaining control at every step. Hospitals ask for clear records of what the AI suggested.","Assistive AI in surgery depends on trust, records and clinician authority."],
+[32,2,[0],"Battery makers test sodium-ion cells for entry-level vehicles","Several cell makers are running pilots of sodium-ion batteries in low-cost vehicles, trading some range for lower material cost and better cold-weather performance. Early volumes are small and most packs are still in validation.","Cheaper cells could widen the range of vehicles that reach the mass market and change which suppliers matter. The open question is whether range and charging speed are good enough outside city use."],
+[33,4,[1],"Direct-to-phone satellite service widens from texts to basic data","Operators and satellite providers are extending direct-to-phone coverage beyond emergency texts to low-speed data in areas with no towers. Coverage is patchy and capacity is shared across many users.","It turns satellite from an emergency backup into a coverage layer, which changes how operators plan rural networks and partner deals. Pricing and capacity limits will decide how far it spreads."],
+[34,5,[3],"Publishers test content-provenance labels on images and video","News and media groups are adding signed provenance data to images and video so viewers can check where a file came from and whether it was edited. Support across platforms is uneven, and labels are often stripped when files are shared.","As synthetic media becomes routine, proof of origin becomes part of trust. Adoption depends on platforms keeping the labels intact."],
+[35,6,[2],"Retailers weigh how to appear in AI shopping assistants","Retail teams are reviewing how product data is structured so shopping assistants can read prices, stock and returns terms accurately. Few have changed checkout flows yet; most are testing feeds and watching how their products are described.","If assistants become a front door to shopping, clean product data matters as much as store design. The risk is losing the customer relationship to the assistant."],
+[36,9,[1],"Counter-drone systems move toward layered, lower-cost defences","Defence buyers are combining radar, radio-frequency sensors and low-cost interceptors into layered counter-drone systems, instead of relying on a few expensive missiles. Integration and false alarms remain the main technical issues.","Cost per intercept is shaping procurement as much as performance. Suppliers that integrate sensors and software well gain an edge."],
+[37,11,[3],"Building operators use sensor data to cut energy use in older offices","Operators of older office buildings are adding sensors and control software to adjust heating, cooling and lighting based on occupancy. Savings vary with the building, and pulling data from mixed equipment is slow.","Retrofits can cut costs and emissions without new construction, which makes the data layer a larger part of building budgets. Results depend on how well old systems connect."],
+[38,12,[2],"Precision-farming tools shift from maps to in-season decisions","Farm software is moving from field maps to recommendations during the growing season, combining satellite images, soil sensors and weather data. Take-up is strongest on large farms; smaller growers cite cost and connectivity.","Value shifts from collecting data to acting on it in time. Connectivity and cost keep smaller farms behind."]
 ];
+const OT={"16": 0, "17": 0, "18": 1, "19": 1, "20": 1, "21": 2, "22": 2, "23": 2, "24": 3, "25": 3, "26": 4, "27": 4, "28": 5, "29": 5, "30": 6, "31": 6, "32": 5, "33": 4, "34": 1, "35": 0, "36": 6, "37": 5, "38": 3};
 MORE_SRC.forEach(([id,t1,t2,h,s,w])=>{
   const age=id%3?"Yesterday":"2 days ago";
-  STORIES.push({id,t1,t2,h,s,w,e:E_BY_T1[t2[0]],age,min:2+id%3,listen:60+(id*7)%30,
+  STORIES.push({id,t1,t2,h,s,w,e:E_BY_T1[OT[id]],age,min:2+id%3,listen:60+(id*7)%30,
     src:[[OUT[id%8],"First report",h,age],[OUT[(id+3)%8],"Confirmation","Coverage and background",age],[OUT[(id+5)%8],"Analysis","What it means for buyers",age]]});
 });
 const IX={1:["Banking x Agentic AI"],16:["Banking x Agentic AI"],13:["Utilities x Data-centre power"],2:["Utilities x Data-centre power"],7:["Chemicals x ERP","Pharma x Data platforms"],8:["Manufacturing x Humanoid robots"],9:["Healthcare x Ambient AI"],10:["Banking x Post-quantum security"]};
 STORIES.forEach(s=>{if(IX[s.id])s.ix=IX[s.id]});
 const OTHERS_SUGGEST=["Chemicals x ERP","Banking x Agentic AI","Pharma x Data platforms","Healthcare x Ambient AI","Manufacturing x Humanoid robots","Utilities x Data-centre power","Banking x Post-quantum security"];
-const T1_DESC=["Banks, insurers, payments and markets","Hospitals, pharma and medical devices","Factories, supply chains and industrial equipment","Power, grids, renewables and nuclear","Government, regulation and public services","Retail, e-commerce, logistics and consumer brands","Software, cloud, chips and data platforms"];
-
-const T1_SUB=[
-["AI agents in customer service and operations","Fraud, identity and cyber defence","Post-quantum security in payments"],
-["Ambient AI and clinical tools","Hospital robotics and procurement","Health data and privacy"],
-["Warehouse and factory robots","Edge AI on the shop floor","Supply-chain software and contracts"],
-["Power demand from data centres","Grid-scale storage","Nuclear and long-term power deals"],
-["AI rules and disclosure","Data residency and sovereignty","Procurement and evaluation standards"],
-["Data platforms and governance","Retail edge AI and analytics","Autonomous delivery and trucking"],
-["AI coding tools and developer platforms","Chips, memory and AI clusters","AI-driven threats and open-source licensing"]];
 /* Opinion pieces: contributed by named professionals (fictional), reviewed by editors before posting. */
 const OPS=[
 {id:101,op:1,kind:"piece",t1:0,t2:[0],au:"Priya Nair",role:"Chief Risk Officer",org:"Halden Bank",age:"2 days ago",min:6,cc:12,
@@ -1351,7 +1363,7 @@ const FONTS={serif:['Serif','"Kaisei Tokumin",Georgia,serif'],classic:['Classic'
 const LHS=[['Tight',.93],['Default',1],['Relaxed',1.1]];
 function applyPrefs(){const r=document.documentElement,st=r.style;st.setProperty('--rs',prefs.size);st.setProperty('--rl',prefs.lh);st.setProperty('--font-read',FONTS[prefs.font][1]);r.classList.toggle('rm',prefs.rm)}
 let S;
-function fresh(){const _p=(typeof S!=='undefined'&&S)||{};return{topicNav:_p.topicNav||'tabs',coach:!!_p.coach,method:null,themes:[],where:[],name:'',company:'',photo:null,dobD:'',dobM:'',dobY:'',industry:null,role:null,linkedin:'',briefTime:'8:00 AM',notif:false,notifAsked:false,pro:false,
+function fresh(){const _p=(typeof S!=='undefined'&&S)||{};return{topicNav:_p.topicNav||'tabs',coach:!!_p.coach,method:null,themes:[],subs:{},name:'',company:'',photo:null,dobD:'',dobM:'',dobY:'',industry:null,role:null,linkedin:'',briefTime:'8:00 AM',notif:false,notifAsked:false,pro:false,
  read:new Set(),saved:[],colls:[{id:1,name:'Board prep',ids:[]},{id:2,name:'Vendor watch',ids:[]}],nextColl:3,
  others:[],ixSel:'all',opFilter:'all',filter:'all',tab:'today',fySeg:'saved',fyColl:'all',ctx:null,i:0,phase:'auth',anim:true}}
 const A={active:false,playing:false,id:null,pos:0,speed:1,auto:true,list:[],timer:null};
@@ -1368,18 +1380,20 @@ function applyTheme(){
 mq.addEventListener&&mq.addEventListener('change',()=>{if(appearance==='system')applyTheme()});
 
 /* ---------- Content helpers ---------- */
-const tagLine=(s,all,noT1)=>(noT1?'':T1[s.t1]+' · ')+(all?s.t2.map(i=>T2[i]).join(' · '):T2[s.t2[0]]);
+const tagLine=(s,all,noT1)=>(noT1?'':T1S[s.t1]+' · ')+(all?s.t2.map(i=>SUBS[s.t1][i]).join(' · '):SUBS[s.t1][s.t2[0]]);
+const selSubs=b=>S.themes.includes(b)?((S.subs[b]&&S.subs[b].length)?S.subs[b]:SUBS[b].map((_,i)=>i)):[];
+const subPass=s=>{const l=S.subs[s.t1];return !l||!l.length||l.includes(s.t2[0])};
 function briefIds(){
-  const sc=s=>(S.themes.includes(s.t1)?2:0)+(S.where.some(w=>s.t2.includes(w))?1:0)+(ixMatch(s).length?1:0);
+  const sc=s=>(S.themes.includes(s.t1)&&subPass(s)?2:0)+(ixMatch(s).length?1:0);
   return STORIES.filter(s=>s.id<=10).map((s,i)=>({s,i,k:sc(s)})).sort((a,b)=>b.k-a.k||a.i-b.i).map(x=>x.s.id);
 }
 const isKnownIx=x=>OTHERS_SUGGEST.some(o=>o.toLowerCase()===x.toLowerCase());
 const ixIds=sel=>STORIES.filter(s=>s.id<100&&(s.ix||[]).some(x=>S.others.some(o=>o.toLowerCase()===x.toLowerCase())&&(!sel||sel==='all'||x.toLowerCase()===sel.toLowerCase()))).map(s=>s.id);
 const ixMatch=s=>(s.ix||[]).filter(x=>S.others.some(o=>o.toLowerCase()===x.toLowerCase()));
-function topicIds(t){return [...briefIds().filter(i=>byId[i].t1===t),...moreIds(t)]}
-function moreIds(t){return STORIES.filter(s=>s.id>10&&s.id<100&&s.t1===t).map(s=>s.id)}
+function topicIds(t){return [...briefIds().filter(i=>byId[i].t1===t&&subPass(byId[i])),...moreIds(t)]}
+function moreIds(t){return STORIES.filter(s=>s.id>10&&s.id<100&&s.t1===t&&subPass(s)).map(s=>s.id)}
 function picksIds(){
-  const sc=s=>(S.themes.includes(s.t1)?2:0)+(S.where.some(w=>s.t2.includes(w))?1:0);
+  const sc=s=>(S.themes.includes(s.t1)&&subPass(s)?2:0);
   return STORIES.filter(s=>s.id>10&&s.id<100).map((s,i)=>({s,i,k:sc(s)})).sort((a,b)=>b.k-a.k||a.i-b.i).map(x=>x.s.id);
 }
 const isSaved=id=>S.saved.includes(id);
@@ -1537,31 +1551,43 @@ async function abGo(step){
   await wait(fi);body.style.transition='';abBusy=false;
 }
 function updAbout(){const go=$('#ab-go');if(!go)return;const any=abStep===1?(S.name.trim()||S.photo):abStep===2?(S.dobD||S.dobM!==''||S.dobY):(S.role||S.industry);go.innerHTML=any?(abStep===3?'Continue':'Continue')+' '+ic('arrowR'):'Skip for now'}
+function tileBox(i){const t=T1[i];return `<div class="tilebox" data-open="false"><div class="tilehead"><button class="tile" data-a="tile" data-i="${i}" aria-pressed="${S.themes.includes(i)}"><span class="tile__tx"><b>${esc(t)}</b><span>${esc(T1_DESC[i])}</span><span class="tile__n" data-n="${i}">${tileNote(i)}</span></span><span class="tile__ck">${ic(S.themes.includes(i)?'check':'plus')}</span></button><button class="tile__info" data-a="tileinfo" data-i="${i}" aria-expanded="false" aria-controls="tsub${i}" aria-label="Choose sub-themes for ${esc(t)}">${ic('chevD','chev')}</button></div><div class="tile__sub" id="tsub${i}"><ul>${SUBS[i].map((x,k)=>`<li><button class="subopt" data-a="subopt" data-b="${i}" data-i="${k}" aria-pressed="${selSubs(i).includes(k)}"><span>${esc(x)}</span><i class="subopt__ck">${ic('check')}</i></button></li>`).join('')}</ul></div></div>`}
+function tileNote(i){if(!S.themes.includes(i))return '';const l=S.subs[i];return l&&l.length?l.length+' of '+SUBS[i].length+' sub-themes':'All sub-themes'}
+function basketList(){return `<div class="tiles" id="tiles">${T1.map((_,i)=>tileBox(i)).join('')}</div>`}
 function viewThemes(){
   S.phase='auth';
   showAuth(`<div class="setup fade">
-  <div class="setup__top"><span class="stepcap"><i class="dot" style="background:var(--accent)"></i>Step 1 of ${ixOn?3:2}</span><div style="display:flex;align-items:center;gap:6px"><span class="count" id="th-count"></span><button class="btn btn--text" data-a="skipthemes" style="padding:0 4px">Skip</button></div></div>
+  <div class="setup__top">${ixOn?`<span class="stepcap"><i class="dot" style="background:var(--accent)"></i>Step 1 of 2</span>`:'<span></span>'}<div style="display:flex;align-items:center;gap:6px"><span class="count" id="th-count"></span><button class="btn btn--text" data-a="skipthemes" style="padding:0 4px">Skip</button></div></div>
   <div class="setup__body" id="th-body">
-   <h2>Choose your industries</h2><p class="sub">Up to five.</p>
-   <div class="tiles" id="tiles">${T1.map((t,i)=>`<div class="tilebox" data-open="false"><div class="tilehead"><button class="tile" data-a="tile" data-i="${i}" aria-pressed="${S.themes.includes(i)}"><span class="tile__tx"><b>${esc(t)}</b><span>${esc(T1_DESC[i])}</span></span><span class="tile__ck">${ic('plus')}</span></button><button class="tile__info" data-a="tileinfo" data-i="${i}" aria-expanded="false" aria-controls="tsub${i}" aria-label="Show what ${esc(t)} covers">${ic('chevD','chev')}</button></div><div class="tile__sub" id="tsub${i}"><ul>${T1_SUB[i].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`).join('')}</div>
-   <div class="stepblock"><div class="stepcap"><i class="dot" style="background:var(--accent)"></i>Step 2 of ${ixOn?3:2}</div><h2 class="h2s">Tech topics</h2><p class="sub">Optional. Narrow what you see within your industries.</p>
-   <div class="chips" id="t2chips" style="margin-top:14px">${T2.map((t,i)=>`<button class="chip" data-a="t2" data-i="${i}" aria-pressed="${S.where.includes(i)}">${ic(S.where.includes(i)?'check':'plus')}${esc(t)}</button>`).join('')}</div></div>
-   ${ixOn?`<div class="stepblock"><div class="stepcap"><i class="dot" style="background:var(--accent)"></i>Step 3 of 3</div><h2 class="h2s">Others</h2><p class="sub">Optional</p><div id="oth" style="margin-top:14px"></div></div>`:''}
+   <h2>Choose your industries</h2><p class="sub">Up to five. Open one to fine-tune its sub-themes.</p>
+   ${basketList()}
+   ${ixOn?`<div class="stepblock"><div class="stepcap"><i class="dot" style="background:var(--accent)"></i>Step 2 of 2</div><h2 class="h2s">Others</h2><p class="sub">Optional</p><div id="oth" style="margin-top:14px"></div></div>`:''}
    <div class="fine">${ic('sliders')}<span>Your picks decide which stories lead your brief. Change them anytime in Profile.</span></div>
   </div>
   <div class="setup__foot"><button class="btn btn--primary btn--block" data-a="themesdone" id="th-go"></button></div></div>`);
   if($('#oth'))othersMount($('#oth'));updThemes();
 }
 function updThemes(){
-  const n=S.themes.length,c=$('#th-count');if(!c)return;
-  c.textContent=n+' of 5 selected';
-  $('#th-go').innerHTML=(n||S.where.length||S.others.length)?'Continue '+ic('arrowR'):'Skip and show everything';
-  $$('#tiles .tile').forEach(b=>{const on=S.themes.includes(+b.dataset.i);b.setAttribute('aria-pressed',on);b.querySelector('.tile__ck').innerHTML=ic(on?'check':'plus')});
-  $$('#t2chips .chip').forEach(b=>{const on=S.where.includes(+b.dataset.i);b.setAttribute('aria-pressed',on);b.querySelector('svg').outerHTML=ic(on?'check':'plus')});
+  const n=S.themes.length,c=$('#th-count');
+  if(c){c.textContent=n+' of 5 selected';$('#th-go').innerHTML=(n||S.others.length)?'Continue '+ic('arrowR'):'Skip and show everything'}
+  $$('#tiles .tile').forEach(b=>{const i=+b.dataset.i,on=S.themes.includes(i);b.setAttribute('aria-pressed',on);b.querySelector('.tile__ck').innerHTML=ic(on?'check':'plus');const nn=b.querySelector('.tile__n');if(nn)nn.textContent=tileNote(i)});
+  $$('#tiles .subopt').forEach(b=>b.setAttribute('aria-pressed',selSubs(+b.dataset.b).includes(+b.dataset.i)));
+  const hn=$('#t1n');if(hn)hn.textContent=n+' of 5 selected.';
+}
+function toggleBasket(i){
+  if(S.themes.includes(i)){S.themes=S.themes.filter(x=>x!==i);delete S.subs[i];return true}
+  if(S.themes.length>=5){const c=$('#th-count');if(c){c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake')}toast('Pick up to five industries');return false}
+  S.themes.push(i);return true;
+}
+function toggleSub(b,k){
+  if(!S.themes.includes(b)){if(!toggleBasket(b))return;S.subs[b]=[k];return}
+  const all=SUBS[b].map((_,i)=>i),cur=selSubs(b),nx=cur.includes(k)?cur.filter(x=>x!==k):[...cur,k].sort((x,y)=>x-y);
+  if(!nx.length){toggleBasket(b);return}
+  S.subs[b]=nx.length===all.length?[]:nx;
 }
 async function viewPrep(){
-  const names=S.themes.length?S.themes.map(i=>T1[i]):['all seven industries'];
-  const lines=[`Selecting stories from ${names.length>2?names.slice(0,2).join(', ')+' and more':names.join(' and ')}`,...(S.others.length?[`Following ${S.others.length} industry x technology interest${S.others.length>1?'s':''}`]:[]),'Adding named sources','Adding our editors\' analysis to every story',`Scheduling your ${S.briefTime} brief`];
+  const names=S.themes.length?S.themes.map(i=>T1[i]):['all industries'];
+  const lines=[`Selecting stories from ${names.length>2?names.slice(0,2).join(', ')+' and more':names.join(' and ')}`,...(S.others.length?[`Following ${S.others.length} industry x technology interest${S.others.length>1?'s':''}`]:[]),'Adding our editors\' analysis to every story',`Scheduling your ${S.briefTime} brief`];
   showAuth(`<div class="prep fade"><div class="brandmark" style="text-align:left"><b>Fomo</b><em>Tech</em></div><h2 class="display" style="margin-top:28px">Building your first brief.</h2><ul>${lines.map(l=>`<li><span class="ring">${ic('check')}</span>${esc(l)}</li>`).join('')}</ul></div>`);
   const li=$$('#auth .prep li');
   for(const l of li){await wait(420);l.classList.add('on')}
@@ -1585,9 +1611,9 @@ function cardHTML(s,pos,n){
 function renderToday(){
   const el=$('#tab-today'),old=$('.scroll',el),top=old?old.scrollTop:0;
   const ids=briefIds(),total=ids.length,rd=ids.filter(i=>S.read.has(i)).length;
-  const pf=S.themes.length?S.themes:[0,1,2,3,4,5,6];
+  const pf=S.themes.length?S.themes:ALLB;
   if(S.filter==='ix'&&!S.others.length)S.filter='all';if(S.filter!=='all'&&S.filter!=='ix'&&!pf.includes(S.filter))S.filter='all';
-  const cnt=t=>ids.filter(i=>byId[i].t1===t).length+moreIds(t).length;
+  const cnt=t=>ids.filter(i=>byId[i].t1===t&&subPass(byId[i])).length+moreIds(t).length;
   if(S.filter==='ix')return renderIx(el,ids,total,pf,cnt);
   const sub=S.filter==='all'?'':subRow();
   const list=S.filter==='all'?ids:ids.filter(i=>byId[i].t1===S.filter&&subOk(i));
@@ -1622,8 +1648,8 @@ function topicsMenu(){
   if(menuEl&&menuEl.isConnected)return closeMenu();
   closeSheet(true);
   S.coach=true;$('.coach')&&$('.coach').remove();
-  const ids=briefIds(),pf=S.themes.length?S.themes:[0,1,2,3,4,5,6];
-  const cnt=t=>ids.filter(i=>byId[i].t1===t).length+moreIds(t).length;
+  const ids=briefIds(),pf=S.themes.length?S.themes:ALLB;
+  const cnt=t=>ids.filter(i=>byId[i].t1===t&&subPass(byId[i])).length+moreIds(t).length;
   const row=(k,lab,n)=>`<button class="mn-row" role="menuitemradio" aria-checked="${String(S.filter)===String(k)}" data-a="pickview" data-k="${k}"><span class="mn-ck">${ic('check')}</span><span>${lab}</span><span class="mn-n">${n}</span></button>`;
   const ov=$('#overlay'),m=document.createElement('div');m.className='mn-ov';
   m.innerHTML=`<div class="mn-scrim" data-a="closemenu"></div><div class="mn glass" role="menu" aria-label="Switch topic">${row('all','Daily Brief',ids.length)}${S.others.length?row('ix','Your interests',ixIds('all').length):''}<div class="mn-sep"></div><div class="mn-h">Your industries</div>${pf.map(t=>row(t,esc(T1[t]),cnt(t))).join('')}</div>`;
@@ -1636,12 +1662,11 @@ function setTopicNav(k){S.topicNav=k;closeMenu(true);syncSide();if(S.phase==='ma
 function pillsTail(pf,cnt){return (S.others.length?`<button class="pill" data-a="filter" data-k="ix" aria-pressed="${S.filter==='ix'}">Your interests<span class="meta num">${ixIds('all').length}</span></button>`:'')+pf.map(t=>`<button class="pill" data-a="filter" data-k="${t}" aria-pressed="${S.filter===t}">${esc(T1[t])}<span class="meta num">${cnt(t)}</span></button>`).join('')}
 function subRow(){
   if(typeof S.filter!=='number')return'';
-  const all=topicIds(S.filter),pool=S.where.length?S.where:T2.map((_,i)=>i);
-  const subs=pool.filter(w=>all.some(i=>byId[i].t2.includes(w)));
+  const b=S.filter,all=topicIds(b),subs=selSubs(b).filter(w=>all.some(i=>byId[i].t2[0]===w));
   if(subs.length<2){S.sub=null;return''}
   if(S.sub!=null&&!subs.includes(S.sub))S.sub=null;
-  return `<div class="chips ixchips subrow"><button class="chip" data-a="subsel" data-k="all" aria-pressed="${S.sub==null}">All<span class="meta num">${all.length}</span></button>${subs.map(w=>`<button class="chip" data-a="subsel" data-k="${w}" aria-pressed="${S.sub===w}">${esc(T2[w])}<span class="meta num">${all.filter(i=>byId[i].t2.includes(w)).length}</span></button>`).join('')}</div>`}
-const subOk=i=>S.sub==null||byId[i].t2.includes(S.sub);
+  return `<div class="chips ixchips subrow"><button class="chip" data-a="subsel" data-k="all" aria-pressed="${S.sub==null}">All<span class="meta num">${all.length}</span></button>${subs.map(w=>`<button class="chip" data-a="subsel" data-k="${w}" aria-pressed="${S.sub===w}">${esc(SUBS[b][w])}<span class="meta num">${all.filter(i=>byId[i].t2[0]===w).length}</span></button>`).join('')}</div>`}
+const subOk=i=>subPass(byId[i])&&(S.sub==null||byId[i].t2[0]===S.sub);
 function renderIx(el,ids,total,pf,cnt){
   const sel=S.ixSel!=='all'&&!S.others.includes(S.ixSel)?'all':S.ixSel;S.ixSel=sel;
   const list=ixIds(sel),anim=S.anim;S.anim=false;
@@ -1678,7 +1703,7 @@ function opCardHTML(o,n){
 }
 function renderOpinion(){
   const el=$('#tab-opinion'),old=$('.scroll',el),top=old?old.scrollTop:0;
-  const pf=(S.themes.length?S.themes:[0,1,2,3,4,5,6]).filter(t=>OPS.some(o=>o.t1===t));
+  const pf=(S.themes.length?S.themes:ALLB).filter(t=>OPS.some(o=>o.t1===t));
   if(S.opFilter!=='all'&&!pf.includes(S.opFilter))S.opFilter='all';
   const list=opList(),conv=list.find(o=>o.kind==='interview'),pieces=list.filter(o=>o.kind!=='interview');
   const anim=S.opAnim!==false;S.opAnim=false;
@@ -1801,13 +1826,12 @@ function drawAppearance(){
 function prow(icon,label,val,act,k){return `<button class="row" data-a="${act}" ${k!=null?`data-k="${k}"`:''}><span class="ic">${ic(icon)}</span>${label}<span class="val">${val}</span>${ic('chevR','chev')}</button>`}
 function renderProfile(){
   const el=$('#tab-profile'),old=$('.scroll',el),top=old?old.scrollTop:0;
-  const th=S.themes.length?(S.themes.length===1?T1[S.themes[0]]:S.themes.length+' industries'):'All industries';
-  const wh=S.where.length?S.where.length+' selected':'All';
+  const th=S.themes.length?(S.themes.length===1?T1S[S.themes[0]]:S.themes.length+' industries'):'All industries';
   const li=S.linkedin?S.linkedin.replace(/^https?:\/\/(www\.)?/,''):'Add link';
   el.innerHTML=FADE+`<div class="scroll"><div class="pad t0"><h1 class="pagehead">Profile</h1>
    <div class="acct"><button class="avatar acct__av" data-a="profphoto" aria-label="Change profile photo">${avatarHTML()}</button><input type="file" id="pf-photo" accept="image/*" hidden><div><b>${esc(S.name||'Your account')}</b><span>${S.method?'Signed in with '+esc(S.method):'Signed in'}</span></div></div>
    <div class="group"><span class="label">Your brief</span><div class="rows">
-    ${prow('sliders','Industries',esc(th),'edit','themes')}${prow('foryou','Tech topics',esc(wh),'edit','where')}${ixOn?prow('search','Industry x technology',S.others.length?S.others.length+' added'+(S.others.some(x=>!isKnownIx(x))?' · '+S.others.filter(x=>!isKnownIx(x)).length+' requested':''):'None','edit','others'):''}${prow('clock','Brief time',esc(S.briefTime),'edit','time')}
+    ${prow('sliders','Industries',esc(th),'edit','themes')}${ixOn?prow('search','Industry x technology',S.others.length?S.others.length+' added'+(S.others.some(x=>!isKnownIx(x))?' · '+S.others.filter(x=>!isKnownIx(x)).length+' requested':''):'None','edit','others'):''}${prow('clock','Brief time',esc(S.briefTime),'edit','time')}
     <button class="row" role="switch" aria-checked="${S.notif}" data-a="togglenotif"><span class="ic">${ic('bell')}</span>Daily notification<span class="tg" style="margin-left:auto"></span></button>${prow('phones','Preview notifications','Lock screen','lockpreview')}</div></div>
    <div class="group"><span class="label">About you · optional</span><div class="rows">
     ${prow('user','Name',esc(S.name||'Not set'),'edit','name')}${prow('user','Date of birth',esc(dobText()||'Not set'),'edit','dob')}${prow('brief','Company',esc(S.company||'Not set'),'edit','company')}${prow('brief','Industry',esc(S.industry||'Not set'),'edit','industry')}${prow('user','Role',esc(S.role||'Not set'),'edit','role')}${S.method==='LinkedIn'?`<div class="row static"><span class="ic">${ic('linkedin')}</span>LinkedIn<span class="val">Connected</span></div>`:prow('linkedin','LinkedIn profile link',esc(li),'edit','linkedin')}</div>
@@ -2000,7 +2024,7 @@ function openCaught(){
   L.innerHTML=`<div class="scroll"><div class="caught"><div class="ring rise">${ic('check')}</div><h1 class="display rise" style="animation-delay:.08s">You're caught up.</h1>
    <p class="rise" style="animation-delay:.14s">${ids.length} stories across ${esc(themeNames())}.</p><div class="rule"></div>
    <div class="three rise" style="animation-delay:.2s"><span class="label">The three to remember</span>${three.map(i=>`<button data-a="jumpstory" data-id="${i}">${esc(byId[i].h)}</button>`).join('')}</div>
-   <div class="keepc rise" style="animation-delay:.26s"><span class="label">Keep reading</span><div class="chips">${S.others.length?`<button class="chip" data-a="caughtview" data-k="ix">Your interests<span class="meta num">${ixIds('all').length}</span></button>`:''}${(S.themes.length?S.themes:[0,1,2,3,4,5,6]).map(t=>`<button class="chip" data-a="caughtview" data-k="${t}">${esc(T1[t])}<span class="meta num">${briefIds().filter(i=>byId[i].t1===t).length+moreIds(t).length}</span></button>`).join('')}</div></div>
+   <div class="keepc rise" style="animation-delay:.26s"><span class="label">Keep reading</span><div class="chips">${S.others.length?`<button class="chip" data-a="caughtview" data-k="ix">Your interests<span class="meta num">${ixIds('all').length}</span></button>`:''}${(S.themes.length?S.themes:ALLB).map(t=>`<button class="chip" data-a="caughtview" data-k="${t}">${esc(T1[t])}<span class="meta num">${briefIds().filter(i=>byId[i].t1===t).length+moreIds(t).length}</span></button>`).join('')}</div></div>
    <div class="nextbrief" id="nb">${ic('clock','sm')}<span>${nextBriefLine()}</span></div>
    <div id="notif-slot" style="align-self:stretch"></div>
    <div style="align-self:stretch;display:flex;flex-direction:column;gap:8px;margin-top:10px"><button class="btn btn--primary btn--block" data-a="home">Back to Today</button><button class="btn btn--secondary btn--block" data-a="tosaved">${ic('bookmark')}Saved stories</button></div></div></div>
@@ -2132,11 +2156,10 @@ function seek(e){const w=$('#pl-wave'),r=w.getBoundingClientRect(),x=Math.min(1,
 /* ---------- Profile editing ---------- */
 function editSheet(k){
   if(k==='themes'){
-    const draw=sh=>{$('.sheet__body',sh).innerHTML=`<div class="chips">${T1.map((t,i)=>`<button class="chip" data-a="pickt1" data-i="${i}" aria-pressed="${S.themes.includes(i)}">${esc(t)}</button>`).join('')}</div><p class="note" id="t1n">${S.themes.length} of 5 selected.</p>`};
-    return openSheet({title:'Industries',body:'',init:draw,foot:'<button class="btn btn--primary" data-a="closesheet" style="flex:1">Done</button>',onClose:()=>{S.filter='all';refreshTabs()}});
+    const draw=sh=>{$('.sheet__body',sh).innerHTML=basketList()+`<p class="note" id="t1n">${S.themes.length} of 5 selected.</p>`};
+    return openSheet({title:'Industries',body:'',init:draw,foot:'<button class="btn btn--primary" data-a="closesheet" style="flex:1">Done</button>',onClose:()=>{S.filter='all';refreshTabs();if(S.tab==='profile')renderProfile()}});
   }
   if(k==='others')return openSheet({title:'Industry x technology',body:'<div id="oth"></div>',init:sh=>othersMount($('#oth',sh)),foot:'<button class="btn btn--primary" data-a="closesheet" style="flex:1">Done</button>',onClose:refreshTabs});
-  if(k==='where')return openSheet({title:'Tech topics',body:`<div class="chips">${T2.map((t,i)=>`<button class="chip" data-a="pickt2" data-i="${i}" aria-pressed="${S.where.includes(i)}">${esc(t)}</button>`).join('')}</div>`,foot:'<button class="btn btn--primary" data-a="closesheet" style="flex:1">Done</button>',onClose:refreshTabs});
   if(k==='time')return openSheet({title:'Brief time',body:`<div class="times">${TIMES.map(t=>`<button class="chip" data-a="pickTime" data-t="${t}" aria-pressed="${S.briefTime===t}">${t}</button>`).join('')}</div>`});
   if(k==='dob')return openSheet({title:'Date of birth',body:dobSelects('dob-'),foot:'<button class="btn btn--primary" data-a="savedob" style="flex:1">Save</button>'});
   if(k==='name'||k==='company')return openSheet({title:k==='name'?'Name':'Company',body:`<input class="field" id="tx-in" value="${esc(S[k])}" placeholder="${k==='name'?'Full name':'Where you work'}" autocomplete="off">`,foot:`<button class="btn btn--primary" data-a="savetext" data-f="${k}" style="flex:1">Save</button>`});
@@ -2196,7 +2219,7 @@ async function jump(name){
   if(name==='themes'){S.method='LinkedIn';return viewThemes()}
   if(name==='others'){ixOn=true;syncSide();S.method='LinkedIn';S.themes=[0,1];viewThemes();await wait(900);const o=$('#oth');o.scrollIntoView({block:'center'});return}
   if(name==='hype'){hypeOn=true;syncSide()}
-  S.method='LinkedIn';S.themes=[0,1,2];S.where=[0,1];S.others=ixOn?['Banking x Agentic AI']:[];
+  S.method='LinkedIn';S.themes=[0,1,3];S.subs={};S.others=ixOn?['Banking x Agentic AI']:[];
   if(name==='more')S.filter=0;
   if(name==='foryou-saved'){S.saved=[2,6,3];S.colls[0].ids=[2,6];S.colls[1].ids=[3];S.read=new Set([1])}
   if(name==='caught'){S.read=new Set(briefIds())}
@@ -2237,12 +2260,12 @@ function syncSide(){$$('#o-tn button').forEach(b=>b.setAttribute('aria-pressed',
 /* ---------- Actions ---------- */
 const ACT={
   signin:(t)=>doSignin(t.dataset.m,t),email:()=>openEmail(),
-  tileinfo:t=>{const b=t.closest('.tilebox'),o=b.dataset.open!=='true';document.querySelectorAll('.tilebox').forEach(x=>{x.dataset.open='false';x.querySelector('.tile__info').setAttribute('aria-expanded','false')});if(o){b.dataset.open='true';t.setAttribute('aria-expanded','true');setTimeout(()=>{const sc=document.getElementById('th-body'),r=b.getBoundingClientRect(),h=sc.getBoundingClientRect();if(r.bottom>h.bottom-90)sc.scrollBy({top:r.bottom-h.bottom+100,behavior:'smooth'})},260)}},
-  tile:t=>{const i=+t.dataset.i;if(S.themes.includes(i))S.themes=S.themes.filter(x=>x!==i);else if(S.themes.length>=5){const c=$('#th-count');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');return toast('Pick up to five industries')}else S.themes.push(i);updThemes()},
+  tileinfo:t=>{const b=t.closest('.tilebox'),o=b.dataset.open!=='true';document.querySelectorAll('.tilebox').forEach(x=>{x.dataset.open='false';x.querySelector('.tile__info').setAttribute('aria-expanded','false')});if(o){b.dataset.open='true';t.setAttribute('aria-expanded','true');setTimeout(()=>{const sc=document.getElementById('th-body')||b.closest('.sheet__body'),r=b.getBoundingClientRect(),h=sc.getBoundingClientRect();if(r.bottom>h.bottom-90)sc.scrollBy({top:r.bottom-h.bottom+100,behavior:'smooth'})},260)}},
+  tile:t=>{toggleBasket(+t.dataset.i);updThemes()},
+  subopt:t=>{toggleSub(+t.dataset.b,+t.dataset.i);updThemes()},
   addother:t=>{const v=t.dataset.v.trim();if(!v)return;const known=OTHERS_SUGGEST.some(x=>x.toLowerCase()===v.toLowerCase());if(!S.others.some(x=>x.toLowerCase()===v.toLowerCase()))S.others.push(v);const q=$('#oth-q');if(q){q.value='';}othersPaint('');if(!known)toast('Request added');if($('#th-count'))updThemes();q&&q.focus({preventScroll:true})},
   remother:t=>{S.others=S.others.filter(x=>x!==t.dataset.v);if(S.ixSel===t.dataset.v)S.ixSel='all';const q=$('#oth-q');othersPaint(q?q.value:'');if($('#th-count'))updThemes()},
-  t2:t=>{const i=+t.dataset.i;S.where=S.where.includes(i)?S.where.filter(x=>x!==i):[...S.where,i];updThemes()},
-  skipthemes:()=>{S.themes=[];S.where=[];viewPrep()},themesdone:()=>viewPrep(),
+  skipthemes:()=>{S.themes=[];S.subs={};viewPrep()},themesdone:()=>viewPrep(),
   tab:t=>{if($('#stack').children.length){popAll();setTimeout(()=>setTab(t.dataset.k),340)}else if(S.tab===t.dataset.k){const sc=$('#tab-'+t.dataset.k+' .scroll');sc&&sc.scrollTo({top:0,behavior:'smooth'})}else setTab(t.dataset.k)},
   ixsel:t=>{S.ixSel=t.dataset.k;S.anim=true;renderToday()},
   openix:t=>{const id=+t.dataset.id;openStory(id,'ix',ixIds(S.ixSel))},
@@ -2307,8 +2330,6 @@ const ACT={
   profphoto:()=>{const f=$('#pf-photo');f&&f.click()},
   savedob:()=>{S.dobD=$('#dob-d').value;S.dobM=$('#dob-m').value;S.dobY=$('#dob-y').value;closeSheet();renderProfile()},
   savetext:t=>{const f=t.dataset.f,v=$('#tx-in').value.trim();S[f]=v;closeSheet();renderProfile()},
-  pickt1:t=>{const i=+t.dataset.i;if(S.themes.includes(i))S.themes=S.themes.filter(x=>x!==i);else if(S.themes.length>=5)return toast('Pick up to five industries');else S.themes.push(i);t.setAttribute('aria-pressed',S.themes.includes(i));$('#t1n').textContent=S.themes.length+' of 5 selected. Your brief leads with these.';renderProfile()},
-  pickt2:t=>{const i=+t.dataset.i;S.where=S.where.includes(i)?S.where.filter(x=>x!==i):[...S.where,i];t.setAttribute('aria-pressed',S.where.includes(i));renderProfile()},
   pickTime:t=>{S.briefTime=t.dataset.t;$$('#overlay .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.t===S.briefTime));renderProfile();setTimeout(()=>closeSheet(),220)},
   pickopt:t=>{S[t.dataset.f]=t.dataset.v==='Not set'?null:t.dataset.v;$$('#overlay .opt-row').forEach(c=>c.setAttribute('aria-pressed',c===t));renderProfile();setTimeout(()=>closeSheet(),220)},
   savelinkedin:()=>{S.linkedin=$('#li-in').value.trim();closeSheet();renderProfile()},
