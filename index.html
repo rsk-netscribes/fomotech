@@ -1119,6 +1119,31 @@ button.qrow .chev{position:absolute;right:0;top:50%;width:16px;height:16px;margi
 .spin__t{stroke:var(--hairline-strong)}
 .spin__a{stroke:var(--accent);stroke-dasharray:25 76;stroke-dashoffset:0}
 @keyframes spin{to{transform:rotate(360deg)}}
+
+/* Less clutter on the story page: quiet ask link, swipe-up cue */
+.askrow{display:inline-flex;align-items:center;gap:4px;width:auto;margin-top:16px;padding:6px 0;border:0;border-radius:0;background:none;color:var(--accent);font:600 15px/20px var(--font-sans);text-align:left;cursor:pointer}
+.askrow:active{background:none;opacity:.6}
+.askrow .chev,.askrow>svg{width:16px;height:16px;color:var(--accent);flex:none}
+.swipecue{position:absolute;left:50%;bottom:calc(max(12px,calc(var(--safe-bot) - 8px)) + 72px);transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:6px;height:36px;padding:0 14px 0 10px;border-radius:9999px;background:var(--surface-elevated);color:var(--ink);font:500 13px/1 var(--font-sans);white-space:nowrap;pointer-events:none;opacity:0;animation:cue-in .45s cubic-bezier(.32,.72,0,1) .9s forwards;transition:opacity .3s}
+.swipecue .i{width:16px;height:16px;color:var(--accent);animation:nudge 1.6s ease-in-out infinite}
+.swipecue.out{animation:none;opacity:0}
+.layer.bars-hide .swipecue{opacity:0;animation:none}
+@keyframes cue-in{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+.rm .swipecue .i{animation:none}
+
+/* second pass (17 Dec, 13:53): clearer ask button, swipe cue that stays */
+.askrow{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;margin-top:18px;padding:0 16px;border:0;border-radius:var(--radius-md);background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);font:600 15px/1 var(--font-sans);text-align:center}
+.askrow:active{background:color-mix(in srgb,var(--accent) 26%,transparent);opacity:1}
+.askrow svg,.askrow .i{width:20px;height:20px;color:var(--accent);flex:none}
+.swipecue{background:var(--accent);color:var(--on-accent);font-weight:600;height:38px;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+.swipecue .i{color:var(--on-accent)}
+.swipecue.out{opacity:0;transform:translate(-50%,6px);animation:none}
+.layer.bars-hide .swipecue{opacity:0}
+
+.swipecue{animation:none;opacity:0;transform:translate(-50%,8px);transition:opacity .4s ease,transform .4s cubic-bezier(.32,.72,0,1)}
+.swipecue.show{opacity:1;transform:translate(-50%,0)}
+.swipecue.out{opacity:0}
+.layer.bars-hide .swipecue{opacity:0}
 </style>
 </head>
 <body>
@@ -1957,7 +1982,7 @@ function newLayer(kind){const L=document.createElement('div');L.className='layer
 
 /* ---------- Story ---------- */
 const TOOLS=[['wim','Why it matters','trend'],['eli5','In plain terms','bulb'],['hype','Hype check','activity'],['bias','Bias checker','scale'],['lens','Industry lens','brief']];
-let lensOn=false,hypeOn=false,ixOn=false;const toolList=()=>TOOLS.filter(x=>(x[0]!=='lens'||lensOn)&&(x[0]!=='hype'||hypeOn));
+let lensOn=false,hypeOn=false,ixOn=false;const toolList=()=>TOOLS.filter(x=>x[0]!=='wim'&&(x[0]!=='lens'||lensOn)&&(x[0]!=='hype'||hypeOn));
 const curId=()=>S.ctx.ids[S.i];
 function markRead(id){S.read.add(id);renderToday();if(S.tab!=='today')renderTab(S.tab)}
 function prevHint(){
@@ -1976,7 +2001,7 @@ function storyParts(){
   const n=S.ctx.ids.length,last=S.i===n-1,kind=S.ctx.kind,word={brief:'Story',saved:'Saved',picks:'Pick',topic:'Story'}[kind]||'Story';
   const listening=A.active&&A.id===id,nid=S.ctx.ids[S.i+1],ns=nid&&byId[nid];
   const top=`<button class="iconbtn" data-a="back" aria-label="Back" style="color:var(--ink)">${ic('chevL')}</button><div class="where">${word} <b class="num">${S.i+1}</b> of ${n}</div><button class="listenpill ${listening&&A.playing?'playing':''}" data-a="listenstory" aria-label="Listen to this story">${listening?'<span class="player__eq"><i></i><i></i><i></i><i></i></span>':ic('phones','sm')}<span class="lp-t">${listening?(A.playing?'Playing':'Paused'):'Listen · '+fmt(s.listen)}</span></button>`;
-  const bot=`<button class="act" data-a="save" data-id="${id}" aria-pressed="${isSaved(id)}">${ic('bookmark')}Save</button><button class="act" data-a="share" data-id="${id}">${ic('share')}Share</button><button class="btn btn--primary" data-a="next">${last?(kind==='brief'?'Finish brief':'Done'):'Next story'} ${ic('arrowR')}</button>`;
+  const bot=`<button class="act" data-a="save" data-id="${id}" aria-pressed="${isSaved(id)}">${ic('bookmark')}Save</button><button class="act" data-a="share" data-id="${id}">${ic('share')}Share</button><button class="btn btn--primary" data-a="next">${last?(kind==='brief'?'Finish brief':'Done'):'Next story'} ${last?ic('arrowR'):ic('chevU')}</button>`;
   const isNew=s.isNew&&!S.read.has(id);
   const body=`<div class="tags"><span class="label">${esc(tagLine(s,true,kind==='topic'))}</span></div>
    ${ixMatch(s).length?`<div class="ixline">${ic('check','sm')}Matches your interest: ${comboHTML(ixMatch(s)[0])}</div>`:''}
@@ -2018,11 +2043,17 @@ function barsOnScroll(L){const sc=$('.scroll',L);if(!sc)return;let y=0,acc=0,raf
     else if(acc>28&&!hid){L.classList.add('bars-hide');acc=0}
     else if(acc<-28&&hid){L.classList.remove('bars-hide');acc=0}};
   sc.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(tick)},{passive:true})}
+function showSwipeCue(L){
+  if(S.swipeSeen||S.ctx.kind!=='brief'||S.i>=S.ctx.ids.length-1)return;
+  const c=document.createElement('div');c.className='swipecue';c.setAttribute('aria-hidden','true');c.innerHTML=`${ic('chevU')}<span>Swipe up for the next story</span>`;L.appendChild(c);
+  const sc=$('.scroll',L),upd=()=>{if(!c.isConnected)return;const near=sc.scrollTop+sc.clientHeight>=sc.scrollHeight-120;c.classList.toggle('show',sc.scrollTop<160||near)};
+  sc.addEventListener('scroll',upd,{passive:true});setTimeout(upd,700);
+}
 function openStory(id,kind,ids){
   closeSheet(true);S.ctx={kind,ids};S.i=ids.indexOf(id);
   const L=newLayer('story'),p=storyParts();
   L.innerHTML=`<div class="scroll"><div class="pad"><div class="story">${p.body}</div></div></div>${FADE}<div class="s-top glass">${p.top}</div><div class="s-bot glass">${p.bot}</div>`;barsOnScroll(L);
-  push(L);attachGestures(L,pageMode()?{}:{next:nextStory,prev:prevStory});markRead(id);
+  push(L);attachGestures(L,pageMode()?{}:{next:nextStory,prev:prevStory});markRead(id);showSwipeCue(L);
 }
 function storyLayer(){const L=$('#stack').lastElementChild;return L&&L.dataset.k==='story'?L:null}
 function updateStory(L,anim){
@@ -2034,9 +2065,10 @@ function updateStory(L,anim){
 let storyBusy=false;
 async function swapStory(dir){
   const L=storyLayer();if(!L||storyBusy)return;
+  if(dir>0)S.swipeSeen=true;
   if(dir>0&&S.i>=S.ctx.ids.length-1){if(S.ctx.kind==='brief')openCaught();else pop();return}
   if(dir<0&&S.i<=0)return;
-  storyBusy=true;
+  storyBusy=true;{const sc0=$('.swipecue',L);sc0&&sc0.remove()}
   const body=$('.story',L),sc=$('.scroll',L),H=sc.clientHeight||800;
   if(dir<0)body.style.setProperty('--pd','1');
   body.style.willChange='transform';
@@ -2244,7 +2276,7 @@ const REPORT={
 const qLeft=()=>QMAX-S.qs.length;
 const qTrunc=(x,n)=>x.length>n?x.slice(0,n-1).trim()+'…':x;
 function askEntry(s){
-  return `<button class="askrow" data-a="askopen" data-id="${s.id}"><span class="ic">${ic('msg')}</span><span class="askrow__tx"><b>Ask about this story</b><span>How does it affect your work? Our team replies within 2 working days.</span></span>${ic('chevR','chev')}</button>`}
+  return `<button class="askrow" data-a="askopen" data-id="${s.id}">${ic('msg')}<span>Ask our team about this story</span></button>`}
 const DDLIST={role:ROLES,ind:INDUSTRIES};
 const ddBtn=(f,v)=>`<button class="qdd ${v?'':'is-empty'}" data-a="ddopen" data-f="${f}" aria-haspopup="menu" aria-expanded="false"><span>${esc(v||'Not set')}</span>${ic('chevD','chev')}</button>`;
 function ddOpen(btn){
@@ -2396,7 +2428,7 @@ async function jump(name){
   if(name==='audio'){await wait(80);audioStart(ids[0],ids);A.pos=22;openPlayer()}
   if(name==='caught'){await wait(80);openCaught()}
 }
-const JUMPS=[['welcome','Welcome'],['about','About you'],['themes','Choose industries'],['today','Today'],['more','More in an industry'],['others','Others search'],['story','Story'],['wim','Why it matters'],['hype','Hype check'],['bias','Bias checker'],['reader','Source reader'],['audio','Audio player'],['share','Share card'],['caught','All caught up'],['foryou-empty','For You · empty'],['foryou-saved','For You · saved'],['ask','Ask about this story'],['qs','Your questions'],['report','Report'],['profile','Profile']];
+const JUMPS=[['welcome','Welcome'],['about','About you'],['themes','Choose industries'],['today','Today'],['more','More in an industry'],['others','Others search'],['story','Story'],['hype','Hype check'],['bias','Bias checker'],['reader','Source reader'],['audio','Audio player'],['share','Share card'],['caught','All caught up'],['foryou-empty','For You · empty'],['foryou-saved','For You · saved'],['ask','Ask about this story'],['qs','Your questions'],['report','Report'],['profile','Profile']];
 function buildSide(){
   $('#side').innerHTML=`<div><h1><b>Fomo</b><em>Tech</em></h1><p style="margin-top:6px">Interactive prototype of the iOS app. Everything on the phone is tappable. Content is sample text.</p></div>
   <div><h2>Jump to a screen</h2><div class="jump">${JUMPS.map(j=>`<button data-j="${j[0]}">${j[1]}</button>`).join('')}</div></div>
